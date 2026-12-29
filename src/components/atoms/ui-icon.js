@@ -5,15 +5,25 @@ import { getIcon } from '../../icons/registry.js';
 import { escape } from '../../utils/escape.js';
 import { jsonAttribute } from '../../utils/json-attribute.js';
 
+// Solo las formas y atributos de geometría que usan los iconos de Lucide. El icono puede llegar como
+// atributo JSON (Astro u otro origen): sin esta lista, [["image",{"href":"x","onerror":"…"}]]
+// ejecutaría código. Lo que no está aquí se descarta.
+const ALLOWED_TAGS = new Set(['path', 'circle', 'ellipse', 'line', 'polygon', 'polyline', 'rect']);
+const ALLOWED_ATTRIBUTES = new Set([
+  'd', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'width', 'height', 'points',
+  'fill', 'fill-rule', 'clip-rule', 'opacity', 'fill-opacity', 'stroke-opacity',
+]);
+
 // Convierte un icono de Lucide ([[etiqueta, atributos], …]) en el contenido de un <svg>
 export function iconMarkup(node) {
   return node
+    .filter(([tag]) => ALLOWED_TAGS.has(tag))
     .map(([tag, attrs]) => {
       const attributes = Object.entries(attrs ?? {})
-        .map(([name, value]) => `${escape(name)}="${escape(value)}"`)
+        .filter(([name]) => ALLOWED_ATTRIBUTES.has(name))
+        .map(([name, value]) => `${name}="${escape(value)}"`)
         .join(' ');
-      const tagName = escape(tag);
-      return attributes ? `<${tagName} ${attributes}></${tagName}>` : `<${tagName}></${tagName}>`;
+      return attributes ? `<${tag} ${attributes}></${tag}>` : `<${tag}></${tag}>`;
     })
     .join('');
 }
