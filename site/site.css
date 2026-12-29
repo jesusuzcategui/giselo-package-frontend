@@ -1,0 +1,330 @@
+/* Hoja de estilos de la página: tokens y temas del paquete + maquetación propia. */
+@import "@fontsource-variable/geist";
+@import "../src/styles/tokens.css";
+@import "../src/styles/themes.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* las anclas no quedan tapadas por la navbar fija */
+  scroll-padding-top: calc(var(--ui-navbar-height) + var(--ui-space-md));
+}
+
+body {
+  margin: 0;
+  background-color: var(--ui-background);
+  color: var(--ui-text);
+  font-family: var(--ui-font);
+  font-size: var(--ui-font-size);
+  line-height: var(--ui-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+site-app {
+  display: block;
+}
+
+main {
+  padding-block: var(--ui-space-lg) var(--ui-space-xl);
+}
+
+a {
+  color: var(--ui-primary-text);
+}
+
+a:focus-visible {
+  outline: var(--ui-focus-ring);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: var(--ui-font-mono);
+  font-size: 0.9em;
+}
+
+.skip {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  z-index: 10;
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  background-color: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+.skip:focus {
+  left: var(--ui-space-md);
+  top: var(--ui-space-md);
+}
+
+/* ---------- Navbar y menú ---------- */
+
+.logo {
+  color: var(--ui-text);
+  text-decoration: none;
+}
+
+.nav-link {
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-size-sm);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nav-link:hover {
+  color: var(--ui-text);
+}
+
+.menu {
+  display: grid;
+  gap: var(--ui-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-size-sm);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.menu a:hover {
+  color: var(--ui-text);
+}
+
+/* ---------- Secciones ---------- */
+
+.hero,
+.section {
+  display: grid;
+  gap: var(--ui-space-md);
+  padding-block: var(--ui-space-xl);
+}
+
+.section {
+  border-top: var(--ui-border-width) solid var(--ui-border);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badges li {
+  padding: var(--ui-space-xs) var(--ui-space-sm);
+  border: var(--ui-border-width) solid var(--ui-border);
+  background-color: var(--ui-surface);
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-size-sm);
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-md);
+}
+
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  min-height: var(--ui-control-height);
+  padding: 0 var(--ui-gutter-sm);
+  border: var(--ui-border-width) solid var(--ui-control-border);
+  color: var(--ui-text);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.link-button:hover {
+  border-color: var(--ui-primary-text);
+  color: var(--ui-primary-text);
+}
+
+.credit {
+  margin: 0;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-size-sm);
+}
+
+/* ---------- Componentes ---------- */
+
+.group-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group {
+  display: grid;
+  gap: var(--ui-space-lg);
+  margin-top: var(--ui-space-lg);
+}
+
+.component {
+  display: grid;
+  gap: var(--ui-space-sm);
+  padding-top: var(--ui-space-lg);
+  border-top: var(--ui-border-width) solid var(--ui-border);
+}
+
+.example {
+  padding: var(--ui-space-lg);
+  border: var(--ui-border-width) solid var(--ui-border);
+  background-color: var(--ui-surface);
+}
+
+.example > * {
+  margin-block: 0;
+}
+
+.example > * + * {
+  margin-top: var(--ui-space-sm);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.api {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ui-font-size-sm);
+}
+
+.api caption {
+  padding-bottom: var(--ui-space-xs);
+  color: var(--ui-text-muted);
+  text-align: left;
+}
+
+.api th,
+.api td {
+  padding: var(--ui-space-xs) var(--ui-space-sm);
+  border: var(--ui-border-width) solid var(--ui-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.api thead th {
+  background-color: var(--ui-muted);
+  color: var(--ui-text);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.api tbody th {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.meta {
+  display: grid;
+  gap: var(--ui-space-sm);
+  margin: 0;
+}
+
+.meta > div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: var(--ui-space-sm);
+}
+
+.meta dt {
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-size-sm);
+  text-transform: uppercase;
+}
+
+.meta dd,
+.meta ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meta ul {
+  display: grid;
+  gap: var(--ui-space-xs);
+}
+
+.notes {
+  display: grid;
+  gap: var(--ui-space-xs);
+  margin: 0;
+  padding-left: var(--ui-space-md);
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-size-sm);
+}
+
+@media (max-width: 639px) {
+  .meta > div {
+    grid-template-columns: 1fr;
+    gap: var(--ui-space-xs);
+  }
+}
+
+/* ---------- Temas ---------- */
+
+.theme-picker {
+  max-width: 22rem;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--ui-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatches li {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+}
+
+.swatch {
+  width: 2rem;
+  height: 2rem;
+  border: var(--ui-border-width) solid var(--ui-border-strong);
+}
+
+/* ---------- Documentación y pie ---------- */
+
+.doc {
+  display: grid;
+  gap: var(--ui-space-sm);
+  padding-top: var(--ui-space-lg);
+  border-top: var(--ui-border-width) solid var(--ui-border);
+}
+
+.footer {
+  padding-block: var(--ui-space-xl);
+  border-top: var(--ui-border-width) solid var(--ui-border);
+  background-color: var(--ui-surface);
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-size-sm);
+}
+
+.footer p {
+  margin: 0 0 var(--ui-space-sm);
+}

@@ -1,0 +1,167 @@
+/*
+ * Design tokens del sistema de diseño (estilo flat, inspirado en UIKit 3).
+ * Las variables CSS atraviesan el Shadow DOM: los componentes Lit las usan directamente.
+ * Regla: los componentes usan los tokens --ui-*, nunca la paleta --color-mocha-* directamente.
+ */
+:root {
+  color-scheme: dark; /* scrollbars y controles nativos acordes al tema */
+
+  /* Tipografía base */
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", Consolas, monospace;
+
+  /* Paleta: Catppuccin Mocha */
+  --color-mocha-crust: #11111b;
+  --color-mocha-mantle: #181825;
+  --color-mocha-base: #1e1e2e;
+  --color-mocha-surface0: #313244;
+  --color-mocha-surface1: #45475a;
+  --color-mocha-surface2: #585b70;
+  --color-mocha-overlay0: #6c7086;
+  --color-mocha-overlay1: #7f849c;
+  --color-mocha-overlay2: #9399b2;
+  --color-mocha-subtext0: #a6adc8;
+  --color-mocha-subtext1: #bac2de;
+  --color-mocha-text: #cdd6f4;
+  --color-mocha-rosewater: #f5e0dc;
+  --color-mocha-flamingo: #f2cdcd;
+  --color-mocha-pink: #f5c2e7;
+  --color-mocha-mauve: #cba6f7;
+  --color-mocha-red: #f38ba8;
+  --color-mocha-maroon: #eba0ac;
+  --color-mocha-peach: #fab387;
+  --color-mocha-yellow: #f9e2af;
+  --color-mocha-green: #a6e3a1;
+  --color-mocha-teal: #94e2d5;
+  --color-mocha-sky: #89dceb;
+  --color-mocha-sapphire: #74c7ec;
+  --color-mocha-blue: #89b4fa;
+  --color-mocha-lavender: #b4befe;
+
+  /* Intención */
+  --ui-primary: var(--color-mocha-blue);
+  --ui-secondary: var(--color-mocha-mauve);
+  --ui-success: var(--color-mocha-green);
+  --ui-warning: var(--color-mocha-yellow);
+  --ui-danger: var(--color-mocha-red);
+
+  /* Superficies y texto */
+  --ui-background: var(--color-mocha-base);
+  --ui-surface: var(--color-mocha-mantle);
+  --ui-muted: var(--color-mocha-surface0); /* fondo para texto normal/atenuado; los colores de estado van sobre background o surface */
+  --ui-border: var(--color-mocha-surface1);
+  --ui-border-strong: var(--color-mocha-overlay0);
+  --ui-control-border: var(--ui-border-strong); /* borde de campos: 3.4:1 (WCAG 1.4.11 pide 3) */
+  --ui-text: var(--color-mocha-text);
+  --ui-text-muted: var(--color-mocha-subtext0);
+  /* 5.8:1 sobre el fondo (WCAG AA pide 4.5). Solo para fondo y superficies: sobre --ui-muted no llega a 4.5:1
+     (ahí se usa --ui-text-muted; los controles deshabilitados, que sí la usan, están exentos) */
+  --ui-text-subtle: var(--color-mocha-overlay2);
+  --ui-on-color: var(--color-mocha-crust); /* texto sobre un fondo de color */
+
+  /* Acento como texto, foco e indicadores (casillas, radios, switch, puntos): ≥ 4.5:1 sobre el fondo.
+     En los temas oscuros es el mismo color que el relleno; en los claros, uno más oscuro. */
+  --ui-primary-text: var(--ui-primary);
+
+  /* Texto sobre cada relleno de color y su hover (que no debe bajar el contraste).
+     Los hovers de arriba son los de Mocha (se aclaran); cada tema define los suyos, porque en los claros
+     aclarar el relleno bajaría el contraste con su texto. */
+  --ui-on-primary: var(--ui-on-color);
+  --ui-on-secondary: var(--ui-on-color);
+  --ui-on-danger: var(--ui-on-color);
+  --ui-primary-hover: color-mix(in srgb, var(--ui-primary) 85%, white);
+  --ui-secondary-hover: color-mix(in srgb, var(--ui-secondary) 85%, white);
+  --ui-danger-hover: color-mix(in srgb, var(--ui-danger) 85%, white);
+
+  /* Texto sobre imágenes oscurecidas (overlay) o claras: claro sobre oscuro y oscuro sobre claro en cualquier tema */
+  --ui-text-on-dark: var(--ui-text);
+  --ui-text-on-light: var(--ui-on-color);
+
+  /* Tipografía del sistema */
+  --ui-font: var(--font-sans);
+  --ui-font-mono: var(--font-mono);
+  --ui-font-size: 1rem;
+  --ui-font-size-sm: 0.875rem;
+  --ui-font-size-lg: 1.25rem;
+  --ui-font-size-xl: 1.5rem;
+  --ui-line-height: 1.5;
+  --ui-heading-line-height: 1.2;
+  --ui-heading-weight: 400;
+  --ui-h1: 2.625rem;
+  --ui-h2: 2rem;
+  --ui-h3: 1.5rem;
+  --ui-h4: 1.25rem;
+  --ui-h5: 1rem;
+  --ui-h6: 0.875rem;
+
+  /* Display: textos grandes con poco peso (los uk-heading-* de UIKit, responsivos) */
+  --ui-display-weight: 300;
+  --ui-display-line-height: 1.1;
+  --ui-display-letter-spacing: -0.02em;
+  --ui-display-small: 2.6rem;
+  --ui-display-medium: 2.8875rem;
+  --ui-display-large: 3.4rem;
+  --ui-display-xlarge: 4rem;
+  --ui-display-2xlarge: 6rem;
+
+  /* Espaciado */
+  --ui-space-xs: 0.25rem;
+  --ui-space-sm: 0.5rem;
+  --ui-space-md: 1rem;
+  --ui-space-lg: 1.5rem;
+  --ui-space-xl: 2.5rem;
+
+  /* Maquetación (valores de UIKit) */
+  --ui-gutter-sm: 15px;
+  --ui-gutter: 30px;
+  --ui-gutter-lg: 40px;
+  --ui-container-padding: 15px;
+  --ui-navbar-height: 80px;
+
+  /* Oscurecido sobre imágenes (overlay) */
+  --ui-overlay: color-mix(in srgb, var(--color-mocha-crust) 60%, transparent);
+  --ui-overlay-strong: color-mix(in srgb, var(--color-mocha-crust) 90%, transparent);
+
+  /* Iconos (Lucide): trazo fino y fijo, no engorda con el tamaño */
+  --ui-icon-size: 20px;
+  --ui-icon-stroke: 1px;
+
+  /* Forma: flat, sin redondeo */
+  --ui-radius: 0;
+  --ui-border-width: 1px;
+  --ui-control-padding: 10px; /* padding lateral de campos y opciones */
+  --ui-control-height: 40px;
+  --ui-control-height-sm: 30px;
+  --ui-control-height-lg: 55px;
+  --ui-focus-ring: 2px solid var(--ui-primary-text);
+
+  /* Movimiento */
+  --ui-transition: 0.1s ease-in-out;
+}
+
+/* Breakpoints (UIKit): s 640px · m 960px · l 1200px · xl 1600px */
+@media (min-width: 640px) {
+  :root {
+    --ui-container-padding: 30px;
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --ui-container-padding: 40px;
+    --ui-display-small: 3.25rem;
+    --ui-display-medium: 3.5rem;
+    --ui-display-large: 4rem;
+    --ui-display-xlarge: 6rem;
+    --ui-display-2xlarge: 8rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --ui-display-medium: 4rem;
+    --ui-display-large: 6rem;
+    --ui-display-xlarge: 8rem;
+    --ui-display-2xlarge: 11rem;
+  }
+}

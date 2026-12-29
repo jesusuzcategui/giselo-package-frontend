@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>html-practica-nvim</title>
+    <!-- Tema guardado (o ?theme=…) antes de pintar, para no ver un parpadeo del tema por defecto.
+         Mantener en sintonía con THEMES de src/services/theme.js -->
+    <script>
+      (() => {
+        const themes = ['mocha', 'latte', 'dracula', 'gruvbox', 'everforest', 'nord', 'tokyo-night', 'green-clear'];
+        let theme = new URLSearchParams(location.search).get('theme');
+        try {
+          theme = themes.includes(theme) ? theme : localStorage.getItem('ui-theme');
+        } catch {}
+        if (themes.includes(theme)) document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Usamos el componente padre -->
+    <app-container></app-container>
+
+    <!-- Punto de entrada: importa <app-container> (que a su vez importa el resto) -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

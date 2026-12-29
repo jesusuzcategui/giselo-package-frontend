@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/docs",
+      "destination": "/docs.html"
+    },
+    {
+      "source": "/docs/atomic-design",
+      "destination": "/docs/atomic-design.html"
+    },
+    {
+      "source": "/((?!api/|@)[^.]*)",
+      "destination": "/index.html"
+    }
+  ],
+  "trailingSlash": false
+}

@@ -1,0 +1,226 @@
+/*
+ * Temas de color. Solo cambian colores: redefinen los tokens semánticos --ui-* sobre <html data-theme="…">.
+ * Sin data-theme (o con "mocha") se usa Catppuccin Mocha, definido en tokens.css.
+ *
+ * Todos cumplen WCAG AA, comprobado por tests calculados sobre estos valores: texto ≥ 4.5:1 sobre el fondo y
+ * las superficies, texto sobre cada relleno ≥ 4.5:1 (también en hover) y bordes de campos ≥ 3:1.
+ * Donde el color oficial de la paleta no llegaba, se ajustó mezclándolo lo justo con un color de la misma
+ * paleta o con blanco/negro (manteniendo el tono). Los ajustes están anotados en docs/project.md.
+ */
+
+/* Catppuccin Latte y green-clear comparten los neutros y los estados; cada uno solo define su acento.
+   (Están en un solo bloque para que un ajuste de contraste no haya que repetirlo en los dos.) */
+:root:is([data-theme='latte'], [data-theme='green-clear']) {
+  color-scheme: light;
+
+  --ui-secondary: #8839ef;
+  --ui-success: #307820;
+  --ui-warning: #915c13;
+  --ui-danger: #c80e36;
+
+  --ui-background: #eff1f5;
+  --ui-surface: #e6e9ef;
+  --ui-muted: #ccd0da;
+  --ui-border: #bcc0cc;
+  --ui-border-strong: #7c7f93;
+  --ui-text: #4c4f69;
+  --ui-text-muted: #555871;
+  --ui-text-subtle: #64677e;
+  --ui-text-on-dark: #eff1f5;
+  --ui-text-on-light: #4c4f69;
+
+  --ui-on-color: #eff1f5;
+  --ui-on-secondary: #eff1f5;
+  --ui-on-danger: #eff1f5;
+  --ui-secondary-hover: #7430cb;
+  --ui-danger-hover: #aa0c2e;
+
+  --ui-overlay: rgb(17 17 27 / 60%);
+  --ui-overlay-strong: rgb(17 17 27 / 90%);
+}
+
+/* Catppuccin Latte */
+:root[data-theme='latte'] {
+  --ui-primary: #1e66f5;
+  --ui-primary-text: #164cb8;
+  --ui-on-primary: #ffffff;
+  --ui-primary-hover: #1a57d0;
+}
+
+/* Dracula */
+:root[data-theme='dracula'] {
+  color-scheme: dark;
+
+  --ui-primary: #bd93f9;
+  --ui-primary-text: #caa9fa;
+  --ui-secondary: #ff79c6;
+  --ui-success: #50fa7b;
+  --ui-warning: #f1fa8c;
+  --ui-danger: #ff5555;
+
+  --ui-background: #282a36;
+  --ui-surface: #21222c;
+  --ui-muted: #44475a;
+  --ui-border: #44475a;
+  --ui-border-strong: #6272a4;
+  --ui-text: #f8f8f2;
+  --ui-text-muted: #e2e2dc;
+  --ui-text-subtle: #8894b8;
+  --ui-text-on-dark: #f8f8f2;
+  --ui-text-on-light: #282a36;
+
+  --ui-on-color: #282a36;
+  --ui-on-primary: #282a36;
+  --ui-on-secondary: #282a36;
+  --ui-on-danger: #282a36;
+  --ui-primary-hover: #c7a3fa;
+  --ui-secondary-hover: #ff8dcf;
+  --ui-danger-hover: #ff6e6e;
+
+  --ui-overlay: rgb(33 34 44 / 60%);
+  --ui-overlay-strong: rgb(33 34 44 / 90%);
+}
+
+/* Gruvbox */
+:root[data-theme='gruvbox'] {
+  color-scheme: dark;
+
+  --ui-primary: #fabd2f;
+  --ui-primary-text: #fabd2f;
+  --ui-secondary: #d3869b;
+  --ui-success: #b8bb26;
+  --ui-warning: #fe8019;
+  --ui-danger: #fb5b48;
+
+  --ui-background: #282828;
+  --ui-surface: #1d2021;
+  --ui-muted: #3c3836;
+  --ui-border: #504945;
+  --ui-border-strong: #7c6f64;
+  --ui-text: #ebdbb2;
+  --ui-text-muted: #d5c4a1;
+  --ui-text-subtle: #a89984;
+  --ui-text-on-dark: #ebdbb2;
+  --ui-text-on-light: #282828;
+
+  --ui-on-color: #282828;
+  --ui-on-primary: #282828;
+  --ui-on-secondary: #282828;
+  --ui-on-danger: #282828;
+  --ui-primary-hover: #fbc74e;
+  --ui-secondary-hover: #da98aa;
+  --ui-danger-hover: #fc7463;
+
+  --ui-overlay: rgb(29 32 33 / 60%);
+  --ui-overlay-strong: rgb(29 32 33 / 90%);
+}
+
+/* Everforest */
+:root[data-theme='everforest'] {
+  color-scheme: dark;
+
+  --ui-primary: #a7c080;
+  --ui-primary-text: #a7c080;
+  --ui-secondary: #d699b6;
+  --ui-success: #83c092;
+  --ui-warning: #dbbc7f;
+  --ui-danger: #e67e80;
+
+  --ui-background: #2d353b;
+  --ui-surface: #232a2e;
+  --ui-muted: #343f44;
+  --ui-border: #475258;
+  --ui-border-strong: #7a8478;
+  --ui-text: #d3c6aa;
+  --ui-text-muted: #a0aaa0;
+  --ui-text-subtle: #989f91;
+  --ui-text-on-dark: #d3c6aa;
+  --ui-text-on-light: #2d353b;
+
+  --ui-on-color: #2d353b;
+  --ui-on-primary: #2d353b;
+  --ui-on-secondary: #2d353b;
+  --ui-on-danger: #2d353b;
+  --ui-primary-hover: #b4c993;
+  --ui-secondary-hover: #dca8c1;
+  --ui-danger-hover: #ea9193;
+
+  --ui-overlay: rgb(35 42 46 / 60%);
+  --ui-overlay-strong: rgb(35 42 46 / 90%);
+}
+
+/* Nord */
+:root[data-theme='nord'] {
+  color-scheme: dark;
+
+  --ui-primary: #88c0d0;
+  --ui-primary-text: #94c6d5;
+  --ui-secondary: #b48ead;
+  --ui-success: #a3be8c;
+  --ui-warning: #ebcb8b;
+  --ui-danger: #d9a0a6;
+
+  --ui-background: #2e3440;
+  --ui-surface: #3b4252;
+  --ui-muted: #434c5e;
+  --ui-border: #4c566a;
+  --ui-border-strong: #8c93a1;
+  --ui-text: #eceff4;
+  --ui-text-muted: #d8dee9;
+  --ui-text-subtle: #bcc4d3; /* un paso por debajo del atenuado (4.9:1 sobre --ui-muted) */
+  --ui-text-on-dark: #eceff4;
+  --ui-text-on-light: #2e3440;
+
+  --ui-on-color: #2e3440;
+  --ui-on-primary: #2e3440;
+  --ui-on-secondary: #11111b;
+  --ui-on-danger: #2e3440;
+  --ui-primary-hover: #9ac9d7;
+  --ui-secondary-hover: #bf9fb9;
+  --ui-danger-hover: #dfaeb3;
+
+  --ui-overlay: rgb(46 52 64 / 60%);
+  --ui-overlay-strong: rgb(46 52 64 / 90%);
+}
+
+/* Tokyo Night */
+:root[data-theme='tokyo-night'] {
+  color-scheme: dark;
+
+  --ui-primary: #7aa2f7;
+  --ui-primary-text: #7aa2f7;
+  --ui-secondary: #bb9af7;
+  --ui-success: #9ece6a;
+  --ui-warning: #e0af68;
+  --ui-danger: #f7768e;
+
+  --ui-background: #1a1b26;
+  --ui-surface: #16161e;
+  --ui-muted: #292e42;
+  --ui-border: #3b4261;
+  --ui-border-strong: #5f678a;
+  --ui-text: #c0caf5;
+  --ui-text-muted: #a9b1d6;
+  --ui-text-subtle: #7b84af;
+  --ui-text-on-dark: #c0caf5;
+  --ui-text-on-light: #1a1b26;
+
+  --ui-on-color: #1a1b26;
+  --ui-on-primary: #1a1b26;
+  --ui-on-secondary: #1a1b26;
+  --ui-on-danger: #1a1b26;
+  --ui-primary-hover: #8eb0f8;
+  --ui-secondary-hover: #c5a9f8;
+  --ui-danger-hover: #f88b9f;
+
+  --ui-overlay: rgb(22 22 30 / 60%);
+  --ui-overlay-strong: rgb(22 22 30 / 90%);
+}
+
+/* Green clear: los neutros de Latte con el verde de Mocha como acento */
+:root[data-theme='green-clear'] {
+  --ui-primary: #a6e3a1;
+  --ui-primary-text: #26601a;
+  --ui-on-primary: #4c4f69;
+  --ui-primary-hover: #b3e7af;
+}
