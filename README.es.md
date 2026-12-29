@@ -49,10 +49,11 @@ y se audita con Lighthouse sobre el build de producción.
 
 ## Instalar como paquete
 
-Este repositorio es un **paquete de desarrollo privado**: se instala desde una carpeta local o desde el repositorio git y
-expone los componentes para usarlos en otros proyectos. No se publica en npm (`"private": true`).
+Este repositorio es un **paquete de desarrollo**: se instala desde una carpeta local o desde el repositorio git y
+expone los componentes para usarlos en otros proyectos. Es público y de código abierto (licencia MIT), pero no se
+publica en npm (`"private": true`).
 
-- Repositorio: <https://github.com/jesusuzcategui/giselo-package-frontend>
+- Repositorio: <https://github.com/jesusuzcategui/giselo-package-frontend> · Licencia: [MIT](LICENSE)
 - Página del proyecto (GitHub Pages): <https://jesusuzcategui.github.io/giselo-package-frontend/> — en inglés por defecto y en español en <https://jesusuzcategui.github.io/giselo-package-frontend/es.html>
 
 Los componentes están inspirados en [UIKit 3](https://getuikit.com); son una implementación propia en Web Components
@@ -64,8 +65,11 @@ con Lit, no una copia ni un fork.
 # Desde una carpeta local (npm crea un enlace simbólico: los cambios se ven al instante)
 npm install ../giselo-package-frontend
 
-# O desde el repositorio privado, fijando rama, etiqueta o commit
+# O desde el repositorio, fijando rama, etiqueta o commit
 npm install git+ssh://git@github.com/jesusuzcategui/giselo-package-frontend.git#main
+
+# O por HTTPS, sin credenciales (el repositorio es público)
+npm install github:jesusuzcategui/giselo-package-frontend
 ```
 
 `lit` y `@lit/context` son dependencias *peer*: se instalan en el proyecto que consume el paquete, para que haya una

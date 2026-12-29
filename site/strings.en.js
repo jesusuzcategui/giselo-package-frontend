@@ -20,8 +20,8 @@ export const STRINGS = {
     badges: (count) => ['Lit 3', `${count} components`, '8 themes', 'WCAG 2.1 AA', 'No framework'],
     cta: 'Browse components',
     repo: 'Repository',
-    privateBefore: 'The repository is private: access is required. Once it is public,',
-    privateAfter: ' will be enough.',
+    repoNoteBefore: 'The repository is public: you can also install it over HTTPS with',
+    repoNoteAfter: '.',
     creditLead: 'Inspired by',
     creditTail: '(getuikit.com): the components are an original implementation in Web Components, not a copy.',
   },
@@ -158,6 +158,7 @@ html\`<ui-code-block language="html" .code=\${'<ui-button>Save</ui-button>'}></u
     creditLead: 'Inspired by',
     creditTail: '(getuikit.com). An original implementation of Web Components with Lit; not a copy or a fork of UIKit.',
     icons: 'Icons are from Lucide (ISC).',
+    license: 'License',
   },
   code: { copy: 'Copy', copied: 'Copied', label: 'Code' },
   example: {

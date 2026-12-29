@@ -7,7 +7,8 @@ description: "How to build interfaces with the giselo-package-frontend package (
 
 A package of Web Components built with Lit 3: 24 `ui-*` components (atoms, molecules, organisms and layout), 8 color
 themes that meet WCAG 2.1 AA, and form, icon, motion and HTTP utilities. It is installed from git or from a local
-folder; it is not published to npm.
+folder; it is not published to npm. The repository is public and MIT licensed, so
+`npm install github:jesusuzcategui/giselo-package-frontend` works with no credentials.
 
 Live catalog and documentation: <https://jesusuzcategui.github.io/giselo-package-frontend/>
 Repository: <https://github.com/jesusuzcategui/giselo-package-frontend>

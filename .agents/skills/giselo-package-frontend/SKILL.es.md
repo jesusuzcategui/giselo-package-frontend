@@ -7,7 +7,8 @@ description: "Cómo construir interfaces con el paquete giselo-package-frontend 
 
 Paquete de Web Components hechos con Lit 3: 24 componentes `ui-*` (átomos, moléculas, organismos y layout), 8 temas
 de color que cumplen WCAG 2.1 AA y utilidades de formularios, iconos, animación y HTTP. Se instala desde git o desde
-una carpeta local; no se publica en npm.
+una carpeta local; no se publica en npm. El repositorio es público y con licencia MIT, así que
+`npm install github:jesusuzcategui/giselo-package-frontend` funciona sin credenciales.
 
 Catálogo en vivo y documentación: <https://jesusuzcategui.github.io/giselo-package-frontend/>
 Repositorio: <https://github.com/jesusuzcategui/giselo-package-frontend>

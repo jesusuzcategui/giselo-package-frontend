@@ -49,6 +49,11 @@ describe('package.json', () => {
     expect(pkg.repository.url).toContain('jesusuzcategui/giselo-package-frontend');
   });
 
+  it('is MIT licensed, with the license file in the repository', () => {
+    expect(pkg.license).toBe('MIT');
+    expect(readFileSync(join(ROOT, 'LICENSE'), 'utf8')).toMatch(/^MIT License\n\nCopyright \(c\) \d{4} /);
+  });
+
   it('keeps Lit as a peer dependency (one single Lit instance per app)', () => {
     expect(pkg.peerDependencies).toHaveProperty('lit');
     expect(pkg.dependencies).not.toHaveProperty('lit');

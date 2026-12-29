@@ -149,6 +149,7 @@ describe.each([
 
     expect(app.textContent).toContain(AUTHOR.name);
     expect(links).toContain(AUTHOR.url);
+    expect(links).toContain(`${REPO_URL}/blob/main/LICENSE`); // la licencia MIT, enlazada en el pie
     for (const social of SOCIALS) expect(links, social.name).toContain(social.url);
   });
 

@@ -20,8 +20,8 @@ export const STRINGS = {
     badges: (count) => ['Lit 3', `${count} componentes`, '8 temas', 'WCAG 2.1 AA', 'Sin framework'],
     cta: 'Ver componentes',
     repo: 'Repositorio',
-    privateBefore: 'El repositorio es privado: hace falta acceso. Cuando sea público bastará',
-    privateAfter: '.',
+    repoNoteBefore: 'El repositorio es público: también puedes instalarlo por HTTPS con',
+    repoNoteAfter: '.',
     creditLead: 'Inspirado en',
     creditTail: '(getuikit.com): los componentes son una implementación propia en Web Components, no una copia.',
   },
@@ -158,6 +158,7 @@ html\`<ui-code-block language="html" .code=\${'<ui-button>Guardar</ui-button>'}>
     creditLead: 'Inspirado en',
     creditTail: '(getuikit.com). Implementación propia de Web Components con Lit; no es una copia ni un fork de UIKit.',
     icons: 'Los iconos son de Lucide (ISC).',
+    license: 'Licencia',
   },
   code: { copy: 'Copiar', copied: 'Copiado', label: 'Código' },
   example: {

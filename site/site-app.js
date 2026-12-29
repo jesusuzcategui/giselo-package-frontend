@@ -186,7 +186,7 @@ export class SiteApp extends LitElement {
           </a>
         </div>
         ${this.#codeBlock({ language: 'bash', code: INSTALL })}
-        <ui-text variant="small">${hero.privateBefore} <code>${INSTALL_PUBLIC}</code>${hero.privateAfter}</ui-text>
+        <ui-text variant="small">${hero.repoNoteBefore} <code>${INSTALL_PUBLIC}</code>${hero.repoNoteAfter}</ui-text>
         <p class="credit">
           ${hero.creditLead}
           <a href=${INSPIRATION_URL} target="_blank" rel="noopener noreferrer">UIKit 3</a>
@@ -407,6 +407,7 @@ export class SiteApp extends LitElement {
             ${footer.creditTail}
           </p>
           <p>${footer.icons}</p>
+          <p>${footer.license}: <a href=${`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">MIT</a></p>
         </ui-container>
       </footer>
     `;
