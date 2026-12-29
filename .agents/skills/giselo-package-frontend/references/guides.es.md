@@ -174,6 +174,11 @@ La integración inyecta en todas las páginas los estilos base (`tokens.css` y `
 `<head>`), el módulo del paquete y, con `theme`, un script que aplica el tema antes de pintar. Con `icons: true` se
 registran además los iconos por nombre.
 
+Con `script: false` la integración no registra el paquete: cada página importa solo lo que usa, con rutas profundas
+(`giselo-package-frontend/components/atoms/ui-button.js`). Cada archivo registra su custom element y arrastra lo que
+necesita; la entrada principal registra los 24. Para un solo icono, mejor `registerIcons({ search: Search })` que
+`icons: true`.
+
 ```ts
 // src/env.d.ts
 /// <reference types="giselo-package-frontend/astro/types" />

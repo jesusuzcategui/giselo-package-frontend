@@ -176,6 +176,11 @@ The integration injects into every page the base styles (`tokens.css` and `theme
 `<head>`), the package module and, with `theme`, a script that applies the theme before painting. `icons: true` also
 registers the icons by name.
 
+With `script: false` the integration registers nothing: each page imports only what it uses, with deep paths
+(`giselo-package-frontend/components/atoms/ui-button.js`). Each file registers its own custom element and pulls in what
+it needs; the package entry registers all 24. For a single icon, `registerIcons({ search: Search })` is better than
+`icons: true`.
+
 ```ts
 // src/env.d.ts
 /// <reference types="giselo-package-frontend/astro/types" />

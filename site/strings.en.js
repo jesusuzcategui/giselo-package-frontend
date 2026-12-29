@@ -122,7 +122,7 @@ try {
       },
       {
         title: 'Astro',
-        text: 'An integration injects the base styles, the package module and the theme into every page, and generated types give attributes to the ui-* tags. Since Astro only writes attributes, properties that carry data go as JSON (options, icon) and events are listened to from a <script>.',
+        text: 'An integration injects the base styles and the theme into every page (with script: true, the package module too), and generated types give attributes to the ui-* tags. Since Astro only writes attributes, properties that carry data go as JSON (options, icon) and events are listened to from a <script>.',
         language: 'js',
         code: `// astro.config.mjs
 import giseloPackageFrontend from 'giselo-package-frontend/astro';
@@ -130,6 +130,16 @@ import giseloPackageFrontend from 'giselo-package-frontend/astro';
 export default defineConfig({
   integrations: [giseloPackageFrontend({ theme: 'latte', icons: true })],
 });`,
+      },
+      {
+        title: 'Astro: import only what you use',
+        text: 'With script: false the integration registers nothing: each page imports the components it needs with deep paths. Each file registers its own custom element and pulls in what it needs; the package entry registers all 24.',
+        language: 'js',
+        code: `// src/layouts/Base.astro
+<script>
+  import 'giselo-package-frontend/components/atoms/ui-button.js';
+  import 'giselo-package-frontend/components/organisms/ui-modal.js';
+</script>`,
       },
       {
         title: 'Code blocks',

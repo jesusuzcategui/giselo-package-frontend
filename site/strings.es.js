@@ -122,7 +122,7 @@ try {
       },
       {
         title: 'Astro',
-        text: 'Una integración inyecta en todas las páginas los estilos base, el módulo del paquete y el tema, y los tipos generados dan atributos a las etiquetas ui-*. Como Astro solo escribe atributos, las propiedades con datos van en JSON (options, icon) y los eventos se escuchan desde un <script>.',
+        text: 'Una integración inyecta en todas las páginas los estilos base y el tema (con script: true, también el módulo del paquete), y los tipos generados dan atributos a las etiquetas ui-*. Como Astro solo escribe atributos, las propiedades con datos van en JSON (options, icon) y los eventos se escuchan desde un <script>.',
         language: 'js',
         code: `// astro.config.mjs
 import giseloPackageFrontend from 'giselo-package-frontend/astro';
@@ -130,6 +130,16 @@ import giseloPackageFrontend from 'giselo-package-frontend/astro';
 export default defineConfig({
   integrations: [giseloPackageFrontend({ theme: 'latte', icons: true })],
 });`,
+      },
+      {
+        title: 'Astro: importar solo lo que usas',
+        text: 'Con script: false la integración no registra nada: cada página importa los componentes que necesita con rutas profundas. Cada archivo registra su custom element y arrastra lo que necesita; la entrada principal registra los 24.',
+        language: 'js',
+        code: `// src/layouts/Base.astro
+<script>
+  import 'giselo-package-frontend/components/atoms/ui-button.js';
+  import 'giselo-package-frontend/components/organisms/ui-modal.js';
+</script>`,
       },
       {
         title: 'Bloques de código',

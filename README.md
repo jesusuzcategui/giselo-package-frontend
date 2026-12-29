@@ -126,6 +126,19 @@ painting. The types of the `ui-*` tags are enabled with `/// <reference types="g
 in `src/env.d.ts`. Since Astro only writes attributes, properties that carry data go as JSON in the attribute with the
 same name (`options` on `ui-select`, `icon` on `ui-icon`) and events are listened to from a `<script>`.
 
+If you only want some components, pass `script: false` and import in each page what it uses:
+
+```astro
+<script>
+  import 'giselo-package-frontend/components/atoms/ui-button.js';
+  import 'giselo-package-frontend/components/organisms/ui-modal.js';
+</script>
+```
+
+Each file registers its own custom element and pulls in what it needs; the package entry (`giselo-package-frontend`)
+registers all 24. The example in the repository has both pages: `index.astro` (whole package) and `about.astro`
+(selective imports, which checks with `customElements.get()` what got registered).
+
 Full example in the repository: `astro/example/` (`npm install && npm run dev`).
 
 ---
