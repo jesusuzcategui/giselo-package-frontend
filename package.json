@@ -1,8 +1,24 @@
 {
   "name": "giselo-package-frontend",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Sistema de diseño de Web Components hecho con Lit: 23 componentes, 8 temas y utilidades.",
+  "description": "Sistema de diseño de Web Components hecho con Lit: 24 componentes, 8 temas, utilidades y capa de Astro.",
+  "keywords": [
+    "web-components",
+    "lit",
+    "design-system",
+    "astro",
+    "ui-kit"
+  ],
+  "author": {
+    "name": "Jesus Uzcategui",
+    "url": "https://jesusuzcategui.com"
+  },
+  "homepage": "https://jesusuzcategui.github.io/giselo-package-frontend/",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/jesusuzcategui/giselo-package-frontend.git"
+  },
   "type": "module",
   "exports": {
     ".": "./src/index.js",
@@ -14,10 +30,18 @@
     "./icons/registry": "./src/icons/registry.js",
     "./icons/lucide": "./src/icons/lucide.js",
     "./utils/*": "./src/utils/*",
+    "./astro": {
+      "types": "./astro/integration.d.ts",
+      "default": "./astro/integration.js"
+    },
+    "./astro/types": "./astro/types.d.ts",
     "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "astro/integration.js",
+    "astro/integration.d.ts",
+    "astro/types.d.ts",
     "README.md",
     "README.es.md"
   ],
@@ -31,7 +55,11 @@
     "site:dev": "vite --config site/vite.config.js",
     "site:build": "vite build --config site/vite.config.js",
     "site:preview": "vite preview --config site/vite.config.js",
-    "skill:reference": "node scripts/generate-reference.mjs"
+    "skill:reference": "node scripts/generate-reference.mjs",
+    "astro:types": "node scripts/generate-astro-types.mjs",
+    "astro:example:dev": "npm --prefix astro/example run dev",
+    "astro:example:build": "npm --prefix astro/example run build",
+    "astro:example:check": "npm --prefix astro/example run check"
   },
   "peerDependencies": {
     "@lit/context": "^1.1.6",

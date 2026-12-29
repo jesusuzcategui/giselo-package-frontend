@@ -4,6 +4,15 @@ export const REPO_URL = `https://github.com/${REPO}`;
 export const SITE_URL = 'https://jesusuzcategui.github.io/giselo-package-frontend/';
 export const INSPIRATION_URL = 'https://getuikit.com/';
 
+export const AUTHOR = { name: 'Jesus Uzcategui', url: 'https://jesusuzcategui.com' };
+
+export const SOCIALS = [
+  { name: 'TikTok', url: 'https://www.tiktok.com/@seniorjesusuzcategui' },
+  { name: 'Instagram', url: 'https://www.instagram.com/seniorjesusuzcategui' },
+  { name: 'Facebook', url: 'https://www.facebook.com/seniorjesusuzcategui' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@seniorjesusuzcategui' },
+];
+
 // La página en inglés es la de por defecto (/); la española vive en /es.html
 export const PAGES = {
   en: { lang: 'en', href: './', html: 'index.html' },

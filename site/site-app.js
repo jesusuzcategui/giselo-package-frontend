@@ -9,7 +9,7 @@ import '../src/icons/index.js';
 import { THEMES, getTheme, setTheme } from '../src/services/theme.js';
 import { notify } from '../src/components/organisms/ui-notification.js';
 import { apiRows } from './api.js';
-import { INSPIRATION_URL, INSTALL, INSTALL_LOCAL, INSTALL_PUBLIC, PEERS, REPO, REPO_URL, SITE_URL } from './constants.js';
+import { AUTHOR, INSPIRATION_URL, INSTALL, INSTALL_LOCAL, INSTALL_PUBLIC, PEERS, REPO, REPO_URL, SITE_URL, SOCIALS } from './constants.js';
 import { CATALOG as CATALOG_EN } from './catalog.en.js';
 import { CATALOG as CATALOG_ES } from './catalog.es.js';
 import { STRINGS as STRINGS_EN } from './strings.en.js';
@@ -387,6 +387,16 @@ export class SiteApp extends LitElement {
     return html`
       <footer class="footer">
         <ui-container>
+          <p>
+            ${footer.author}: <a href=${AUTHOR.url} target="_blank" rel="noopener noreferrer">${AUTHOR.name}</a>
+          </p>
+          <ul class="socials" role="list">
+            ${SOCIALS.map(
+              (social) => html`
+                <li><a href=${social.url} target="_blank" rel="noopener noreferrer">${social.name}</a></li>
+              `,
+            )}
+          </ul>
           <p>
             ${footer.repository}: <a href=${REPO_URL} target="_blank" rel="noopener noreferrer">github.com/${REPO}</a> ·
             ${footer.page}: <a href=${SITE_URL}>${SITE_URL}</a>

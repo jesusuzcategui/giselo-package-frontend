@@ -32,7 +32,10 @@ export const CATALOG = [
         tag: 'ui-icon',
         description: 'Icono de Lucide con trazo fino y fijo, que no engorda al agrandarlo.',
         code: '<ui-icon name="search"></ui-icon>\n<ui-icon name="trash-2" label="Eliminar"></ui-icon>',
-        values: { size: 'px (por defecto, --ui-icon-size: 20px)' },
+        values: {
+          size: 'px (por defecto, --ui-icon-size: 20px)',
+          icon: 'JSON con el nodo de Lucide: [["path",{"d":"…"}]]',
+        },
         attributes: [
           { name: '.icon', type: 'propiedad', values: 'icono importado de Lucide', description: 'Alternativa a name: el icono se pasa como propiedad' },
         ],
@@ -125,7 +128,14 @@ export const CATALOG = [
           { language: 'html', code: '<ui-select label="País" name="pais" searchable></ui-select>' },
           { language: 'js', code: "select.options = [\n  { value: 've', label: 'Venezuela' },\n  { value: 'ar', label: 'Argentina' },\n];" },
         ],
-        values: { placeholder: 'texto cuando no hay nada elegido', 'empty-text': 'texto cuando la búsqueda no encuentra nada' },
+        values: {
+          placeholder: 'texto cuando no hay nada elegido',
+          'empty-text': 'texto cuando la búsqueda no encuentra nada',
+          options: 'JSON con las opciones: [{"value":"ve","label":"Venezuela"}]',
+        },
+        attributes: [
+          { name: '.options', type: 'propiedad', values: 'array de { value, label }', description: 'Alternativa al atributo JSON' },
+        ],
         slots: ['help: contenido rico de ayuda'],
         events: ['change: al elegir una opción (burbujea)'],
         notes: ['Teclado: ↑ ↓ moverse · Enter elegir · Escape cerrar · Tab salir.'],

@@ -19,7 +19,7 @@ with Lighthouse on the production build.
   theming helpers.
 - **8 color themes** (dark and light), all meeting **WCAG 2.1 AA** contrast, checked by automated tests.
 - **Lighthouse 100 / 100 / 100 / 100** (performance, accessibility, best practices, SEO) on every page, mobile and desktop.
-- **1028 automated tests** with Vitest.
+- **1103 automated tests** with Vitest.
 - **Flat design rules enforced by tests:** no rounded corners, and components only use design tokens.
 
 ---
@@ -41,6 +41,7 @@ with Lighthouse on the production build.
 - [Testing](#testing)
 - [Deployment](#deployment)
 - [Roadmap](#roadmap)
+- [Author](#author)
 - [More documentation](#more-documentation)
 
 ---
@@ -108,6 +109,24 @@ Keep in mind:
 - The system typeface is optional: install it in your project (`npm install @fontsource-variable/geist`) and import it.
 - The documentation app (`index.html`, `src/app-container.js`, `src/pages/`, `src/seo/`) is not part of the public API: it is the catalog used to develop the package.
 - There is an agent skill in `.agents/skills/giselo-package-frontend/` (installation, per-component API and guides), with the reference generated from the code (`npm run skill:reference`).
+
+### Astro
+
+```js
+// astro.config.mjs
+import giseloPackageFrontend from 'giselo-package-frontend/astro';
+
+export default defineConfig({
+  integrations: [giseloPackageFrontend({ theme: 'latte', icons: true })],
+});
+```
+
+The integration injects into every page the base styles, the package module and, with `theme`, the theme before
+painting. The types of the `ui-*` tags are enabled with `/// <reference types="giselo-package-frontend/astro/types" />`
+in `src/env.d.ts`. Since Astro only writes attributes, properties that carry data go as JSON in the attribute with the
+same name (`options` on `ui-select`, `icon` on `ui-icon`) and events are listened to from a `<script>`.
+
+Full example in the repository: `astro/example/` (`npm install && npm run dev`).
 
 ---
 
@@ -199,6 +218,10 @@ VITE_API_URL=https://api.example.com
 | `npm run site:build` | Page build into `site/dist/` (what GitHub Pages publishes) |
 | `npm run site:preview` | Serves `site/dist/` |
 | `npm run skill:reference` | Regenerates the component reference of the agent skill (`.agents/skills/`) |
+| `npm run astro:types` | Regenerates `astro/types.d.ts` (attributes of the `ui-*` tags for Astro) |
+| `npm run astro:example:dev` | Development server of the Astro example (`astro/example/`) |
+| `npm run astro:example:build` | Build of the Astro example |
+| `npm run astro:example:check` | Type-checks the templates of the example (`astro check`) |
 
 ---
 
@@ -229,7 +252,8 @@ VITE_API_URL=https://api.example.com
 │   └── style.css             Global entry (font, tokens, themes, base)
 ├── site/                     Project page (GitHub Pages): presentation, catalog and documentation
 ├── .agents/skills/           Agent skill: how to use the package (SKILL.md + generated references)
-├── scripts/                  generate-reference.mjs (skill reference)
+├── astro/                    Astro layer: integration, generated types and a minimal example
+├── scripts/                  generate-reference.mjs (skill), generate-astro-types.mjs (Astro types)
 ├── vite-plugins/             inline-css.js, seo-pages.js
 ├── public/                   og-image.png, sample images
 ├── test/                     Mirrors src/ (plus design rules, SEO, build plugins, Vercel config)
@@ -263,7 +287,7 @@ VITE_API_URL=https://api.example.com
 | `ui-heading` | Semantic heading h1–h6 | `level` |
 | `ui-text` | Paragraph | `variant`: default, lead, meta, small, muted |
 | `ui-display` | Large, light headline (UIKit `uk-heading-*`) | `size`: small…2xlarge (responsive), `level` |
-| `ui-icon` | Lucide icon | `name` or `.icon`, `size`, `label` |
+| `ui-icon` | Lucide icon | `name`, `.icon` or `icon` (JSON), `size`, `label` |
 | `ui-button` | Button | `variant`: default, primary, secondary, danger, text · `size` · `text-case` · `type`: submit/reset · `label` · `data-ui-toggle` |
 | `ui-input` | Text field (form-associated) | `label`, `type`, `required`, `help`, `error`, `hide-label` |
 | `ui-checkbox`, `ui-switch` | On/off controls (form-associated) | `checked`, `value`, `required`, `indeterminate` (checkbox), `help`, `error` |
@@ -275,7 +299,7 @@ VITE_API_URL=https://api.example.com
 
 | Component | What it is | Main API |
 |---|---|---|
-| `ui-select` | Custom select with optional search (no native `<select>`) | `.options`, `searchable`, `required`, `help`, `error` |
+| `ui-select` | Custom select with optional search (no native `<select>`) | `.options` or `options` (JSON), `searchable`, `required`, `help`, `error` |
 | `ui-radio-group` | Group of radios (form-associated) | `name`, `value`, `label`, `inline`, `required` |
 | `ui-navbar-item` | Navbar link, action or dropdown | `href`, `active`, children with `slot="dropdown"` |
 | `ui-skeleton-group` | Ready-made skeletons, announced once | `preset`: card, form, media, list · `count` · `label` |
@@ -443,15 +467,15 @@ const tasks = await api.get('/tasks', { signal });
 ## Testing
 
 ```bash
-npm run test:unit          # 1028 tests, no network
+npm run test:unit          # 1103 tests, no network
 ```
 
 | Area | Tests |
 |---|---|
-| Design rules and accessibility (radius, tokens, contrast in 8 themes, icon imports) | 283 |
-| Atoms | 135 |
+| Design rules and accessibility (radius, tokens, contrast in 8 themes, icon imports) | 286 |
+| Atoms | 138 |
 | Organisms | 115 |
-| Molecules | 82 |
+| Molecules | 87 |
 | Fields and form validation | 56 |
 | SEO, build plugins and Vercel config | 55 |
 | Controllers (drag, scroll stops, motion) | 41 |
@@ -459,10 +483,11 @@ npm run test:unit          # 1028 tests, no network
 | App shell, pages and example component | 25 |
 | Layout | 13 |
 | Test setup (the `ElementInternals` fake) | 4 |
-| Package (`exports`, registered components) | 40 |
+| Package (`exports`, registered components) | 42 |
 | Project page (`site/`: two-language catalog, generated API, themes) | 125 |
-| Agent skill (frontmatter, documented components, up-to-date reference) | 27 |
-| **Total** | **1028** |
+| Agent skill (two languages, documented components, up-to-date references) | 54 |
+| Astro layer (generated types, integration, example) | 35 |
+| **Total** | **1103** |
 
 How the code is tested:
 
@@ -495,6 +520,17 @@ The frontend is a static site. It is ready for **Vercel**:
 - This branch is updated by merging `main` whenever the components change (`git merge main`).
 - Building the actual application on top of the design system.
 - Pending items are listed in [`docs/project.md`](docs/project.md#pendientes).
+
+---
+
+## Author
+
+**Jesus Uzcategui** — <https://jesusuzcategui.com>
+
+- TikTok: [@seniorjesusuzcategui](https://www.tiktok.com/@seniorjesusuzcategui)
+- Instagram: [@seniorjesusuzcategui](https://www.instagram.com/seniorjesusuzcategui)
+- Facebook: [facebook.com/seniorjesusuzcategui](https://www.facebook.com/seniorjesusuzcategui)
+- YouTube: [@seniorjesusuzcategui](https://www.youtube.com/@seniorjesusuzcategui)
 
 ---
 

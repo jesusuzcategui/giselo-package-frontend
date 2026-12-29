@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Esta página importa solo los componentes que usa (rutas profundas del paquete)
+const imported = [
+  'components/atoms/ui-heading.js',
+  'components/atoms/ui-text.js',
+  'components/atoms/ui-button.js',
+  'components/organisms/ui-card.js',
+  'components/molecules/ui-code-block.js',
+  'components/organisms/ui-notification.js',
+  'icons/registry.js + icons/lucide.js (un solo icono)',
+];
+
+const usage = '<ui-button variant="primary">Hello</ui-button>';
+---
+
+<Base title="About — selective imports">
+  <main class="narrow">
+    <section class="block">
+      <a href="/">← Back to the full example</a>
+      <ui-heading level="1">About</ui-heading>
+      <ui-text variant="lead">
+        A test page that imports only the components it needs, with deep paths instead of the package entry.
+      </ui-text>
+
+      <ui-card hover>
+        <ui-heading slot="header" level="2">What this page imports</ui-heading>
+        <ui-code-block
+          language="js"
+          copy-label="Copy"
+          copied-label="Copied"
+          code-label="Code"
+          code={imported.map((file) => `import 'giselo-package-frontend/${file}';`).join('\n')}
+        ></ui-code-block>
+        <ui-text>
+          Each file registers its own custom element and pulls in what it needs: <code>ui-code-block</code> brings
+          <code>ui-icon</code> and <code>ui-button</code>; <code>ui-notification</code> brings <code>ui-icon</code>.
+        </ui-text>
+        <div slot="footer" class="row">
+          <ui-button id="hello" variant="primary">Say hello</ui-button>
+          <ui-button variant="text" label="Repository">
+            <ui-icon name="external-link"></ui-icon>
+          </ui-button>
+        </div>
+      </ui-card>
+    </section>
+
+    <section class="block">
+      <ui-heading level="2">Is it really selective?</ui-heading>
+      <ui-text>
+        This list is filled in by the page script with <code>customElements.get()</code>: the components that were
+        not imported are not registered.
+      </ui-text>
+      <ui-code-block id="check" language="js" copy-label="Copy" copied-label="Copied" code-label="Code"></ui-code-block>
+      <ui-text variant="small">
+        Expected: <code>ui-modal</code>, <code>ui-carousel</code> and <code>ui-select</code> are not imported; the rest
+        are. The base styles and the theme still come from the integration.
+      </ui-text>
+    </section>
+
+    <section class="block">
+      <ui-heading level="2">Usage</ui-heading>
+      <ui-code-block language="html" copy-label="Copy" copied-label="Copied" code-label="Code" code={usage}></ui-code-block>
+    </section>
+  </main>
+
+  <script>
+    // Solo lo necesario: cada import registra su custom element
+    import 'giselo-package-frontend/components/atoms/ui-heading.js';
+    import 'giselo-package-frontend/components/atoms/ui-text.js';
+    import 'giselo-package-frontend/components/atoms/ui-button.js';
+    import 'giselo-package-frontend/components/organisms/ui-card.js';
+    import 'giselo-package-frontend/components/molecules/ui-code-block.js';
+    import 'giselo-package-frontend/components/organisms/ui-notification.js';
+    import { registerIcons } from 'giselo-package-frontend/icons/registry';
+    import { ExternalLink } from 'giselo-package-frontend/icons/lucide';
+    import { notify } from 'giselo-package-frontend/components/organisms/ui-notification.js';
+
+    // Un solo icono por nombre, en vez del conjunto por defecto
+    registerIcons({ 'external-link': ExternalLink });
+
+    const tags = [
+      'ui-heading',
+      'ui-text',
+      'ui-button',
+      'ui-card',
+      'ui-code-block',
+      'ui-icon',
+      'ui-notification',
+      'ui-modal',
+      'ui-carousel',
+      'ui-select',
+    ];
+    const check = document.querySelector<HTMLElement & { code: string }>('#check');
+    if (check) {
+      check.code = tags.map((tag) => `${tag}: ${customElements.get(tag) ? 'registered' : 'not imported'}`).join('\n');
+    }
+
+    document.querySelector('#hello')?.addEventListener('click', () => {
+      notify({ message: 'Hello from the about page', status: 'primary' });
+    });
+  </script>
+</Base>

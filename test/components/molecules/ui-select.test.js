@@ -332,3 +332,62 @@ describe('<ui-select>', () => {
     expect(listbox(el)).toBeNull();
   });
 });
+
+// Astro y otros frameworks solo escriben atributos: `options` acepta el mismo array en JSON
+describe('<ui-select> options attribute', () => {
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  async function mountWithAttribute(attributes) {
+    document.body.innerHTML = `<ui-select ${attributes}></ui-select>`;
+    const el = document.querySelector('ui-select');
+    await el.updateComplete;
+    return el;
+  }
+
+  it('reads the options from a JSON attribute', async () => {
+    const el = await mountWithAttribute(`options='${JSON.stringify(COUNTRIES)}'`);
+
+    expect(el.options).toEqual(COUNTRIES);
+    await click(el, field(el));
+    expect(optionLabels(el)).toEqual(COUNTRIES.map((country) => country.label));
+  });
+
+  it('keeps working with the property', async () => {
+    const el = await mountWithAttribute('');
+    el.options = COUNTRIES;
+    await el.updateComplete;
+
+    expect(el.options).toEqual(COUNTRIES);
+  });
+
+  it('warns and stays empty when the attribute is not valid JSON', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    const el = await mountWithAttribute(`options='[{"value":'`);
+
+    expect(el.options).toEqual([]);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('no es un JSON válido'), expect.anything());
+    warn.mockRestore();
+  });
+
+  it('warns and stays empty when the JSON is not an array', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    const el = await mountWithAttribute(`options='{"value":"ve"}'`);
+
+    expect(el.options).toEqual([]);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('no tiene el formato esperado'));
+    warn.mockRestore();
+  });
+
+  it('goes back to an empty list when the attribute is removed', async () => {
+    const el = await mountWithAttribute(`options='${JSON.stringify(COUNTRIES)}'`);
+
+    el.removeAttribute('options');
+    await el.updateComplete;
+
+    expect(el.options).toEqual([]);
+  });
+});

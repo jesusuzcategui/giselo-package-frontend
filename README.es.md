@@ -20,7 +20,7 @@ y se audita con Lighthouse sobre el build de producción.
 - **8 temas de color** (oscuros y claros), todos cumplen el contraste **WCAG 2.1 AA**, comprobado con tests automáticos.
 - **Lighthouse 100 / 100 / 100 / 100** (rendimiento, accesibilidad, buenas prácticas y SEO) en todas las páginas, móvil
   y escritorio.
-- **1028 tests automáticos** con Vitest.
+- **1103 tests automáticos** con Vitest.
 - **Reglas del diseño flat garantizadas por tests:** sin bordes redondeados, y los componentes solo usan tokens de diseño.
 
 ---
@@ -42,6 +42,7 @@ y se audita con Lighthouse sobre el build de producción.
 - [Tests](#tests)
 - [Despliegue](#despliegue)
 - [Próximos pasos](#próximos-pasos)
+- [Autor](#autor)
 - [Más documentación](#más-documentación)
 
 ---
@@ -109,6 +110,24 @@ A tener en cuenta:
 - La tipografía del sistema es opcional: instálala en tu proyecto (`npm install @fontsource-variable/geist`) e impórtala.
 - La app de documentación (`index.html`, `src/app-container.js`, `src/pages/`, `src/seo/`) no forma parte de la API pública: es el catálogo para desarrollar el paquete.
 - Hay una skill para agentes en `.agents/skills/giselo-package-frontend/` (instalación, API de cada componente y guías), con la referencia generada a partir del código (`npm run skill:reference`).
+
+### Astro
+
+```js
+// astro.config.mjs
+import giseloPackageFrontend from 'giselo-package-frontend/astro';
+
+export default defineConfig({
+  integrations: [giseloPackageFrontend({ theme: 'latte', icons: true })],
+});
+```
+
+La integración inyecta en todas las páginas los estilos base, el módulo del paquete y, con `theme`, el tema antes de
+pintar. Los tipos de las etiquetas `ui-*` se activan con `/// <reference types="giselo-package-frontend/astro/types" />`
+en `src/env.d.ts`. Como Astro solo escribe atributos, las propiedades con datos van en JSON en el atributo del mismo
+nombre (`options` en `ui-select`, `icon` en `ui-icon`) y los eventos se escuchan desde un `<script>`.
+
+Ejemplo completo en el repositorio: `astro/example/` (`npm install && npm run dev`).
 
 ---
 
@@ -199,6 +218,10 @@ VITE_API_URL=https://api.ejemplo.com
 | `npm run site:build` | Build de la página en `site/dist/` (lo que publica GitHub Pages) |
 | `npm run site:preview` | Sirve `site/dist/` |
 | `npm run skill:reference` | Regenera la referencia de componentes de la skill de agentes (`.agents/skills/`) |
+| `npm run astro:types` | Regenera `astro/types.d.ts` (atributos de las etiquetas `ui-*` para Astro) |
+| `npm run astro:example:dev` | Servidor de desarrollo del ejemplo de Astro (`astro/example/`) |
+| `npm run astro:example:build` | Build del ejemplo de Astro |
+| `npm run astro:example:check` | Comprueba los tipos de las plantillas del ejemplo (`astro check`) |
 
 ---
 
@@ -229,7 +252,8 @@ VITE_API_URL=https://api.ejemplo.com
 │   └── style.css             Entrada global (fuente, tokens, temas y base)
 ├── site/                     Página del proyecto (GitHub Pages): presentación, catálogo y documentación
 ├── .agents/skills/           Skill para agentes: uso del paquete (SKILL.md + referencias generadas)
-├── scripts/                  generate-reference.mjs (referencia de la skill)
+├── astro/                    Capa de Astro: integración, tipos generados y ejemplo mínimo
+├── scripts/                  generate-reference.mjs (skill), generate-astro-types.mjs (tipos de Astro)
 ├── vite-plugins/             inline-css.js, seo-pages.js
 ├── public/                   og-image.png, imágenes de ejemplo
 ├── test/                     Refleja src/ (más reglas de diseño, SEO, plugins de build y config de Vercel)
@@ -263,7 +287,7 @@ VITE_API_URL=https://api.ejemplo.com
 | `ui-heading` | Título semántico h1–h6 | `level` |
 | `ui-text` | Párrafo | `variant`: default, lead, meta, small, muted |
 | `ui-display` | Titular grande y ligero (los `uk-heading-*` de UIKit) | `size`: small…2xlarge (responsivo), `level` |
-| `ui-icon` | Icono de Lucide | `name` o `.icon`, `size`, `label` |
+| `ui-icon` | Icono de Lucide | `name`, `.icon` o `icon` (JSON), `size`, `label` |
 | `ui-button` | Botón | `variant`: default, primary, secondary, danger, text · `size` · `text-case` · `type`: submit/reset · `label` · `data-ui-toggle` |
 | `ui-input` | Campo de texto (asociado a formularios) | `label`, `type`, `required`, `help`, `error`, `hide-label` |
 | `ui-checkbox`, `ui-switch` | Controles on/off (asociados a formularios) | `checked`, `value`, `required`, `indeterminate` (checkbox), `help`, `error` |
@@ -275,7 +299,7 @@ VITE_API_URL=https://api.ejemplo.com
 
 | Componente | Qué es | API principal |
 |---|---|---|
-| `ui-select` | Selector propio con búsqueda opcional (sin `<select>` nativo) | `.options`, `searchable`, `required`, `help`, `error` |
+| `ui-select` | Selector propio con búsqueda opcional (sin `<select>` nativo) | `.options` o `options` (JSON), `searchable`, `required`, `help`, `error` |
 | `ui-radio-group` | Grupo de radios (asociado a formularios) | `name`, `value`, `label`, `inline`, `required` |
 | `ui-navbar-item` | Enlace, acción o desplegable de la navbar | `href`, `active`, hijos con `slot="dropdown"` |
 | `ui-skeleton-group` | Skeletons compuestos, anunciados una sola vez | `preset`: card, form, media, list · `count` · `label` |
@@ -448,15 +472,15 @@ const tareas = await api.get('/tareas', { signal });
 ## Tests
 
 ```bash
-npm run test:unit          # 1028 tests, sin red
+npm run test:unit          # 1103 tests, sin red
 ```
 
 | Área | Tests |
 |---|---|
-| Reglas de diseño y accesibilidad (redondeo, tokens, contraste en 8 temas, imports de iconos) | 283 |
-| Átomos | 135 |
+| Reglas de diseño y accesibilidad (redondeo, tokens, contraste en 8 temas, imports de iconos) | 286 |
+| Átomos | 138 |
 | Organismos | 115 |
-| Moléculas | 82 |
+| Moléculas | 87 |
 | Campos y validación de formularios | 56 |
 | SEO, plugins de build y config de Vercel | 55 |
 | Controladores (arrastre, posiciones de scroll, animación) | 41 |
@@ -464,10 +488,11 @@ npm run test:unit          # 1028 tests, sin red
 | Shell, páginas y componente de ejemplo | 25 |
 | Layout | 13 |
 | Setup de tests (el fake de `ElementInternals`) | 4 |
-| Paquete (`exports`, componentes registrados) | 40 |
+| Paquete (`exports`, componentes registrados) | 42 |
 | Página del proyecto (`site/`: catálogo en dos idiomas, API generada, temas) | 125 |
-| Skill de agentes (frontmatter, componentes documentados, referencia al día) | 27 |
-| **Total** | **1028** |
+| Skill de agentes (dos idiomas, componentes documentados, referencias al día) | 54 |
+| Capa de Astro (tipos generados, integración, ejemplo) | 35 |
+| **Total** | **1103** |
 
 Cómo se prueba el código:
 
@@ -501,6 +526,17 @@ El frontend es un sitio estático. Está listo para **Vercel**:
 - Esta rama se actualiza haciendo merge de `main` cada vez que cambian los componentes (`git merge main`).
 - Construir la aplicación sobre el sistema de diseño.
 - Los pendientes están en [`docs/project.md`](docs/project.md#pendientes).
+
+---
+
+## Autor
+
+**Jesus Uzcategui** — <https://jesusuzcategui.com>
+
+- TikTok: [@seniorjesusuzcategui](https://www.tiktok.com/@seniorjesusuzcategui)
+- Instagram: [@seniorjesusuzcategui](https://www.instagram.com/seniorjesusuzcategui)
+- Facebook: [facebook.com/seniorjesusuzcategui](https://www.facebook.com/seniorjesusuzcategui)
+- YouTube: [@seniorjesusuzcategui](https://www.youtube.com/@seniorjesusuzcategui)
 
 ---
 

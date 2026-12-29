@@ -1,50 +1,50 @@
-# Guías de uso
+# Usage guides
 
-## Subrutas de `exports`
+## `exports` subpaths
 
-| Subruta | Qué expone |
+| Subpath | What it exposes |
 |---|---|
-| `giselo-package-frontend` | Todos los componentes y la API pública (`src/index.js`) |
-| `giselo-package-frontend/components/*` | Un componente concreto (p. ej. `components/atoms/ui-button.js`) |
+| `giselo-package-frontend` | Every component and the public API (`src/index.js`) |
+| `giselo-package-frontend/components/*` | A single component (e.g. `components/atoms/ui-button.js`) |
 | `giselo-package-frontend/styles/*` | `tokens.css`, `themes.css`, `shared.js`, `breakpoints.js` |
-| `giselo-package-frontend/icons` | Registra el conjunto de iconos por defecto (41 iconos de Lucide) |
-| `giselo-package-frontend/icons/registry` y `/icons/lucide` | `registerIcons` y los iconos sueltos de Lucide |
-| `giselo-package-frontend/services/*`, `/controllers/*`, `/utils/*` | Temas, `ApiService`, controllers y utilidades |
+| `giselo-package-frontend/icons` | Registers the default icon set (41 Lucide icons) |
+| `giselo-package-frontend/icons/registry` and `/icons/lucide` | `registerIcons` and individual Lucide icons |
+| `giselo-package-frontend/services/*`, `/controllers/*`, `/utils/*` | Themes, `ApiService`, controllers and utilities |
 
-Cargar un solo componente (`import 'giselo-package-frontend/components/atoms/ui-button.js'`) registra solo ese
-custom element: más ligero que importar el paquete entero.
+Loading a single component (`import 'giselo-package-frontend/components/atoms/ui-button.js'`) registers only that custom
+element: lighter than importing the whole package.
 
-## Temas
+## Themes
 
-Ocho temas: `mocha` (oscuro, por defecto), `latte`, `dracula`, `gruvbox`, `everforest`, `nord`, `tokyo-night` y
-`green-clear`. Solo cambian los tokens semánticos `--ui-*`.
+Eight themes: `mocha` (dark, the default), `latte`, `dracula`, `gruvbox`, `everforest`, `nord`, `tokyo-night` and
+`green-clear`. They only change the semantic `--ui-*` tokens.
 
 ```js
 import { setTheme, getTheme, THEMES } from 'giselo-package-frontend';
 
-setTheme('nord');   // aplica el tema, lo guarda en localStorage y emite `ui-theme-change` en window
-getTheme();         // id del tema aplicado
+setTheme('nord');   // applies the theme, saves it in localStorage and emits `ui-theme-change` on window
+getTheme();         // id of the applied theme
 ```
 
 ```html
-<!-- sin JavaScript, antes de pintar -->
+<!-- no JavaScript, before painting -->
 <html data-theme="latte">
 ```
 
-Para no ver un parpadeo del tema por defecto, aplica el tema guardado en un `<script>` inline del `<head>`.
+To avoid a flash of the default theme, apply the saved theme in an inline `<script>` in the `<head>`.
 
-## Formularios y validación
+## Forms and validation
 
-`ui-input`, `ui-select`, `ui-checkbox`, `ui-switch` y `ui-radio-group` participan en el formulario como sus
-equivalentes nativos: envían su valor con `name`, respetan `required` y `disabled` (también por un `<fieldset
-disabled>` ancestro) y se limpian con `form.reset()`. Emiten `change` (burbujea).
+`ui-input`, `ui-select`, `ui-checkbox`, `ui-switch` and `ui-radio-group` take part in the form like their native
+counterparts: they submit their value with `name`, honor `required` and `disabled` (also through an ancestor
+`<fieldset disabled>`) and are cleared by `form.reset()`. They emit `change` (bubbles).
 
 ```html
 <form novalidate @submit=${onSubmit}>
-  <ui-input label="Email" name="email" type="email" required help="Te escribiremos aquí"></ui-input>
-  <ui-select label="País" name="pais" searchable .options=${paises}></ui-select>
-  <ui-checkbox name="terminos" required>Acepto los términos</ui-checkbox>
-  <ui-button type="submit" variant="primary">Enviar</ui-button>
+  <ui-input label="Email" name="email" type="email" required help="We will write to you here"></ui-input>
+  <ui-select label="Country" name="country" searchable .options=${countries}></ui-select>
+  <ui-checkbox name="terms" required>I accept the terms</ui-checkbox>
+  <ui-button type="submit" variant="primary">Send</ui-button>
 </form>
 ```
 
@@ -53,19 +53,19 @@ import { validateForm, clearErrorsOnInput } from 'giselo-package-frontend';
 
 function onSubmit(event) {
   event.preventDefault();
-  if (validateForm(event.target)) enviar();
+  if (validateForm(event.target)) send();
 }
 
-clearErrorsOnInput(form); // quita el error de un campo en cuanto se corrige
+clearErrorsOnInput(form); // clears the error of a field as soon as it is fixed
 ```
 
-Cada campo acepta `help` (o contenido rico con `slot="help"`) y `error` (mensaje; mientras tenga texto, el campo es
-inválido). `hide-label` oculta el label a la vista y lo mantiene para lectores de pantalla.
+Every field accepts `help` (or rich content with `slot="help"`) and `error` (message; while it has text, the field is
+invalid). `hide-label` hides the label visually and keeps it for screen readers.
 
-## Iconos
+## Icons
 
 ```js
-import 'giselo-package-frontend/icons'; // conjunto por defecto: <ui-icon name="search">
+import 'giselo-package-frontend/icons'; // default set: <ui-icon name="search">
 
 import { registerIcons } from 'giselo-package-frontend';
 import { Search } from 'giselo-package-frontend/icons/lucide';
@@ -73,67 +73,69 @@ registerIcons({ search: Search });
 ```
 
 ```html
-<ui-icon name="search"></ui-icon>                  <!-- decorativo -->
-<ui-icon name="trash-2" label="Eliminar"></ui-icon> <!-- imagen accesible -->
-<ui-icon .icon=${Search} size="24"></ui-icon>       <!-- por propiedad -->
+<ui-icon name="search"></ui-icon>                  <!-- decorative -->
+<ui-icon name="trash-2" label="Delete"></ui-icon>  <!-- accessible image -->
+<ui-icon .icon=${Search} size="24"></ui-icon>      <!-- by property -->
 ```
 
-## Modales, drawers y notificaciones
+## Modals, drawers and notifications
 
 ```html
-<ui-button data-ui-toggle="aviso" variant="primary">Abrir</ui-button>
-<ui-modal id="aviso" size="large">
-  <ui-heading slot="header" level="2">Título</ui-heading>
-  Contenido
-  <div slot="footer"><ui-button data-ui-toggle="aviso">Cerrar</ui-button></div>
+<ui-button data-ui-toggle="notice" variant="primary">Open</ui-button>
+<ui-modal id="notice" size="large">
+  <ui-heading slot="header" level="2">Title</ui-heading>
+  Content
+  <div slot="footer"><ui-button data-ui-toggle="notice">Close</ui-button></div>
 </ui-modal>
 ```
 
 ```js
 import { openModal, confirmModal, alertModal, notify, closeAll } from 'giselo-package-frontend';
 
-if (await confirmModal({ title: 'Eliminar', message: '¿Seguro?', danger: true })) {
-  const aviso = notify({ message: 'Eliminado', status: 'success' }); // status: default | primary | success | warning | danger
-  aviso.closed.then((reason) => console.log('cerrada por', reason));  // timeout | button | escape | api
+if (await confirmModal({ title: 'Delete', message: 'Are you sure?', danger: true })) {
+  const notice = notify({ message: 'Deleted', status: 'success' }); // status: default | primary | success | warning | danger
+  notice.closed.then((reason) => console.log('closed by', reason));  // timeout | button | escape | api
 }
 
-await alertModal({ title: 'Guardado', message: 'Los cambios se guardaron.' });
-const valor = await openModal({ title: '…', message: '…', buttons: [{ label: 'Sí', value: 'si' }] });
-await closeAll('grupo'); // cierra las notificaciones de un grupo
+await alertModal({ title: 'Saved', message: 'Your changes were saved.' });
+const value = await openModal({ title: '…', message: '…', buttons: [{ label: 'Yes', value: 'yes' }] });
+await closeAll('group'); // closes the notifications of a group
 ```
 
-API de `ui-modal` y `ui-drawer`: `show()`, `hide(reason?)` y `toggle()` devuelven una promesa (`false` si un evento
-`ui-before-show` / `ui-before-hide` canceló la operación). El texto de `message` se inserta como texto, nunca como HTML.
+`ui-modal` and `ui-drawer` API: `show()`, `hide(reason?)` and `toggle()` return a promise (`false` when a
+`ui-before-show` / `ui-before-hide` event cancelled the operation). The text of `message` is inserted as text, never as
+HTML.
 
-## Notificaciones de sistema (snackbar) y toasts
+## Toasts
 
-`notify()` crea la pila `ui-notification-stack` que haga falta (`position`: `top-left`, `top-center`, `top-right`,
-`bottom-left`, `bottom-center`, `bottom-right`). El temporizador se pausa con el ratón encima o con el foco dentro.
+`notify()` creates the `ui-notification-stack` it needs (`position`: `top-left`, `top-center`, `top-right`,
+`bottom-left`, `bottom-center`, `bottom-right`). The timer pauses with the mouse over it or with the focus inside.
 
-## ApiService (utilidad opcional)
+## ApiService (optional utility)
 
 ```js
 import { ApiService, ApiError, apiContext } from 'giselo-package-frontend';
 
-const api = new ApiService({ baseURL: 'https://api.ejemplo.com' }); // por defecto: VITE_API_URL o '/api'
-const usuario = await api.get('/usuarios/1');
-await api.post('/usuarios', { nombre: 'Ana' });
+const api = new ApiService({ baseURL: 'https://api.example.com' }); // default: VITE_API_URL or '/api'
+const user = await api.get('/users/1');
+await api.post('/users', { name: 'Ana' });
 ```
 
-`ApiError` lleva `status` (0 si no hubo respuesta o se canceló) y `cause` con el error original. `apiContext` es la
-llave de `@lit/context` para compartir una instancia por el árbol de componentes.
+`ApiError` carries `status` (0 when there was no response or the request was cancelled) and `cause` with the original
+error. `apiContext` is the `@lit/context` key used to share one instance through the component tree.
 
-## Bloques de código
+## Code blocks
 
 ```js
 import { html } from 'lit';
 
-html`<ui-code-block language="html" .code=${'<ui-button>Guardar</ui-button>'}></ui-code-block>`;
+html`<ui-code-block language="html" .code=${'<ui-button>Save</ui-button>'}></ui-code-block>`;
 ```
 
-El código se muestra como texto y nunca se interpreta como HTML. También se puede escribir dentro de la etiqueta
-(`<ui-code-block language="html">&lt;ui-button&gt;…</ui-button&gt;</ui-code-block>`): no hay slot, así que no se pinta
-dos veces. Emite `ui-copy` (con `detail.code`) tras copiar.
+The code is shown as text and is never interpreted as HTML. It can also be written inside the tag
+(`<ui-code-block language="html">&lt;ui-button&gt;…&lt;/ui-button&gt;</ui-code-block>`): there is no slot, so it is not
+painted twice. It emits `ui-copy` (with `detail.code`) after copying. Labels are configurable: `copy-label`,
+`copied-label` and `code-label`.
 
 ## Layout
 
@@ -145,26 +147,58 @@ dos veces. Emite `ui-copy` (con `detail.code`) tras copiar.
 </ui-container>
 ```
 
-`ui-container`: `size` `xsmall | small | default | large | xlarge | full`, `flush`. `ui-grid`: atajo `columns` (1–6)
-para hijos iguales o `span` (1–12) en cada hijo; ambos con variantes `-s`, `-m`, `-l`, `-xl` (breakpoints 640, 960,
-1200 y 1600 px).
+`ui-container`: `size` `xsmall | small | default | large | xlarge | full`, `flush`. `ui-grid`: the `columns` shortcut
+(1–6) for equal children or `span` (1–12) on each child; both with `-s`, `-m`, `-l`, `-xl` variants (breakpoints 640,
+960, 1200 and 1600 px).
 
-## Accesibilidad y diseño
+## Accessibility and design
 
-- Todos los temas cumplen WCAG 2.1 AA (texto ≥ 4.5:1, bordes de campos ≥ 3:1), comprobado con tests.
-- El foco visible usa `--ui-focus-ring`; no lo quites con `outline: none`.
-- `ui-skeleton` es decorativo: para anunciar la carga, agrupa las piezas en `ui-skeleton-group` o marca el
-  contenedor con `aria-busy`.
-- `ui-carousel` necesita `label` (nombre accesible).
-- Respeta `prefers-reduced-motion`: los controllers de animación (`play`, `finished`) lo tienen en cuenta.
+- Every theme meets WCAG 2.1 AA (text ≥ 4.5:1, field borders ≥ 3:1), checked by tests.
+- The visible focus uses `--ui-focus-ring`; do not remove it with `outline: none`.
+- `ui-skeleton` is decorative: to announce loading, group the pieces in `ui-skeleton-group` or mark the container with
+  `aria-busy`.
+- `ui-carousel` needs a `label` (accessible name).
+- Respect `prefers-reduced-motion`: the motion controllers (`play`, `finished`) take it into account.
 
-## Errores frecuentes
+## Astro
 
-| Síntoma | Causa |
+```js
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import giseloPackageFrontend from 'giselo-package-frontend/astro';
+
+export default defineConfig({
+  integrations: [giseloPackageFrontend({ theme: 'latte', icons: true })],
+});
+```
+
+The integration injects into every page the base styles (`tokens.css` and `themes.css`, as a `<style>` in the
+`<head>`), the package module and, with `theme`, a script that applies the theme before painting. `icons: true` also
+registers the icons by name.
+
+```ts
+// src/env.d.ts
+/// <reference types="giselo-package-frontend/astro/types" />
+```
+
+Astro only writes attributes, so:
+
+- properties that carry data go as JSON in the attribute with the same name: `options='[{"value":"ve","label":"Venezuela"}]'`
+  (`ui-select`) and `icon='[["path",{"d":"…"}]]'` (`ui-icon`); `code` is already an attribute on `ui-code-block`.
+- events are listened to from a `<script>`: Astro does not bind events in templates. `data-ui-toggle="id"` still opens
+  modals and drawers with no JavaScript.
+- named slots work as in HTML (`slot="header"`).
+- Astro writes the children of the tags in the HTML (good for SEO); the internal shadow DOM is created in the browser.
+
+Full example in the repository: `astro/example/` (`npm install && npm run dev`).
+
+## Common mistakes
+
+| Symptom | Cause |
 |---|---|
-| Componentes sin color ni espaciado | Faltan `styles/tokens.css` y `styles/themes.css` |
-| `<ui-icon name="…">` no pinta nada | El icono no está registrado (`icons` o `registerIcons`) |
-| `ui-select` vacío | Las opciones se asignan por propiedad: `.options = [{ value, label }]` |
-| Dos Lit en la app (errores raros de render) | `lit` duplicado: el paquete lo declara como *peer* |
-| El modal no abre con `data-ui-toggle` | El `id` no existe o el botón está en otro árbol (documento o shadow root) |
-| `npm install` del paquete no compila | El proyecto consumidor necesita un bundler que resuelva `lit` y los CSS |
+| Components with no color or spacing | `styles/tokens.css` and `styles/themes.css` are missing |
+| `<ui-icon name="…">` paints nothing | The icon is not registered (`icons` or `registerIcons`) |
+| Empty `ui-select` | Options are assigned by property: `.options = [{ value, label }]` |
+| Two Lits in the app (odd render errors) | Duplicated `lit`: the package declares it as a *peer* |
+| The modal does not open with `data-ui-toggle` | The `id` does not exist or the button is in another tree (document or shadow root) |
+| Installing the package does not build | The consuming project needs a bundler that resolves `lit` and the CSS files |

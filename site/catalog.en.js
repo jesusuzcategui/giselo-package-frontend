@@ -32,7 +32,10 @@ export const CATALOG = [
         tag: 'ui-icon',
         description: 'Lucide icon with a thin, fixed stroke that does not get thicker when enlarged.',
         code: '<ui-icon name="search"></ui-icon>\n<ui-icon name="trash-2" label="Delete"></ui-icon>',
-        values: { size: 'px (default: --ui-icon-size, 20px)' },
+        values: {
+          size: 'px (default: --ui-icon-size, 20px)',
+          icon: 'JSON with the Lucide node: [["path",{"d":"…"}]]',
+        },
         attributes: [
           { name: '.icon', type: 'propiedad', values: 'an icon imported from Lucide', description: 'Alternative to name: the icon is passed as a property' },
         ],
@@ -125,7 +128,14 @@ export const CATALOG = [
           { language: 'html', code: '<ui-select label="Country" name="country" searchable></ui-select>' },
           { language: 'js', code: "select.options = [\n  { value: 've', label: 'Venezuela' },\n  { value: 'ar', label: 'Argentina' },\n];" },
         ],
-        values: { placeholder: 'text when nothing is selected', 'empty-text': 'text when the search finds nothing' },
+        values: {
+          placeholder: 'text when nothing is selected',
+          'empty-text': 'text when the search finds nothing',
+          options: 'JSON with the options: [{"value":"ve","label":"Venezuela"}]',
+        },
+        attributes: [
+          { name: '.options', type: 'propiedad', values: 'array of { value, label }', description: 'Alternative to the JSON attribute' },
+        ],
         slots: ['help: rich help content'],
         events: ['change: when an option is chosen (bubbles)'],
         notes: ['Keyboard: ↑ ↓ move · Enter choose · Escape close · Tab leave.'],

@@ -339,3 +339,12 @@ code {
 .footer p {
   margin: 0 0 var(--ui-space-sm);
 }
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-md);
+  margin: 0 0 var(--ui-space-sm);
+  padding: 0;
+  list-style: none;
+}

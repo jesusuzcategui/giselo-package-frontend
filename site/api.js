@@ -9,6 +9,7 @@ const TYPES = new Map([
 ]);
 
 function typeName(options, isProperty) {
+  if (options.converter?.json) return 'json'; // atributo con JSON (src/utils/json-attribute.js)
   // Los booleanos "true salvo false" (converter propio) no llevan type
   if (options.type === undefined) return options.converter ? 'boolean' : isProperty ? 'any' : 'string';
   return TYPES.get(options.type) ?? 'string';

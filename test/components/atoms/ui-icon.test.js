@@ -134,3 +134,36 @@ describe('<ui-icon>', () => {
     expect(svgOf(el)).toBeNull();
   });
 });
+
+// Astro y otros frameworks solo escriben atributos: `icon` acepta el nodo de Lucide en JSON
+describe('<ui-icon> icon attribute', () => {
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('reads the icon from a JSON attribute', async () => {
+    const el = await mount(`<ui-icon icon='${JSON.stringify(X)}'></ui-icon>`);
+
+    expect(svgOf(el).querySelectorAll('path')).toHaveLength(2);
+  });
+
+  it('falls back to the name when the attribute is not valid JSON', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    const el = await mount(`<ui-icon name="x" icon='[["path",'></ui-icon>`);
+
+    expect(svgOf(el).querySelectorAll('path')).toHaveLength(2); // el de name="x"
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('no es un JSON válido'), expect.anything());
+    warn.mockRestore();
+  });
+
+  it('warns when the JSON is not an array', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    const el = await mount(`<ui-icon icon='"search"'></ui-icon>`);
+
+    expect(svgOf(el)).toBeNull();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('no tiene el formato esperado'));
+    warn.mockRestore();
+  });
+});

@@ -6,6 +6,7 @@ import { classMap } from 'lit/directives/class-map.js';
 import { ChevronDown } from '../../icons/lucide.js';
 import { baseStyles, controlStyles } from '../../styles/shared.js';
 import { fieldProperties, fieldStyles, fieldMessages, describedBy, isInvalid, requiredMark, labelClass } from '../field.js';
+import { jsonAttribute } from '../../utils/json-attribute.js';
 import '../atoms/ui-icon.js';
 
 // Quita tildes y pasa a minúsculas para comparar: "peru" encuentra "Perú"
@@ -16,6 +17,7 @@ const normalize = (text) => String(text).normalize('NFD').replace(/\p{Diacritic}
 //
 // <ui-select label="País" name="pais" placeholder="Elige un país" searchable></ui-select>
 // el.options = [{ value: 've', label: 'Venezuela' }, ...]
+// <ui-select options='[{"value":"ve","label":"Venezuela"}]'></ui-select>   → igual, como atributo JSON (Astro y otros)
 //
 // Teclado: ↑ ↓ moverse · Enter elegir · Escape cerrar · Tab salir
 //          sin `searchable`: Espacio abre/elige, Inicio/Fin, escribir una letra salta a la opción
@@ -24,7 +26,8 @@ export class UiSelect extends LitElement {
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   static properties = {
-    options: { attribute: false },
+    // Propiedad (array) o atributo con el mismo JSON: los frameworks que solo escriben atributos lo necesitan
+    options: { converter: jsonAttribute({ name: 'ui-select', fallback: [] }) },
     value: { reflect: true },
     name: { reflect: true },
     label: {},

@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+
+const countries = [
+  { value: 've', label: 'Venezuela' },
+  { value: 'ar', label: 'Argentina' },
+  { value: 'mx', label: 'México' },
+  { value: 'es', label: 'España' },
+];
+
+const themes = [
+  { value: 'latte', label: 'Catppuccin Latte' },
+  { value: 'mocha', label: 'Catppuccin Mocha' },
+  { value: 'nord', label: 'Nord' },
+  { value: 'gruvbox', label: 'Gruvbox' },
+];
+
+// Un icono de Lucide como dato: en Astro se pasa en JSON por el atributo `icon`
+const closeIcon = [
+  ['path', { d: 'M18 6 6 18' }],
+  ['path', { d: 'm6 6 12 12' }],
+];
+
+const usage = '<ui-button variant="primary">Save</ui-button>';
+---
+
+<Base>
+  <ui-navbar label="Main" sticky>
+    <a slot="logo" href="/">Giselo + Astro</a>
+    <ui-navbar-item slot="left" href="#forms">Forms</ui-navbar-item>
+    <ui-navbar-item slot="left" href="#dialogs">Dialogs</ui-navbar-item>
+    <ui-navbar-item slot="left" href="#theme">Theme</ui-navbar-item>
+    <ui-navbar-item slot="left" href="/about">About</ui-navbar-item>
+  </ui-navbar>
+
+  <ui-container>
+    <section class="block" id="start">
+      <ui-display size="large" level="1">Giselo Package Frontend + Astro</ui-display>
+      <ui-text variant="lead">
+        The same Web Components, used from an Astro template: attributes, JSON for data, named slots and a
+        <code>&lt;script&gt;</code> for events.
+      </ui-text>
+      <div class="row">
+        <ui-button variant="primary">Primary</ui-button>
+        <ui-button variant="secondary">Secondary</ui-button>
+        <ui-button variant="danger">Danger</ui-button>
+        <ui-button variant="text">Text</ui-button>
+      </div>
+    </section>
+
+    <section class="block" id="forms">
+      <ui-heading level="2">Forms</ui-heading>
+      <ui-text>
+        The fields take part in the form like native ones. <code>options</code> goes as JSON in the attribute,
+        because Astro only writes attributes.
+      </ui-text>
+      <form id="signup" class="stack" novalidate>
+        <ui-input label="Email" name="email" type="email" required help="We will write to you here"></ui-input>
+        <ui-select
+          label="Country"
+          name="country"
+          searchable
+          placeholder="Select an option"
+          empty-text="No results"
+          options={JSON.stringify(countries)}
+        ></ui-select>
+        <ui-checkbox name="terms" required>I accept the terms</ui-checkbox>
+        <ui-button type="submit" variant="primary">Send</ui-button>
+      </form>
+    </section>
+
+    <section class="block" id="icons">
+      <ui-heading level="2">Icons</ui-heading>
+      <div class="row">
+        <ui-icon name="search"></ui-icon>
+        <ui-icon name="trash-2" label="Delete"></ui-icon>
+        <ui-icon icon={JSON.stringify(closeIcon)} label="Close"></ui-icon>
+      </div>
+      <ui-text variant="small">
+        By name (the integration registers them with <code>icons: true</code>) or as a JSON Lucide node.
+      </ui-text>
+    </section>
+
+    <section class="block" id="cards">
+      <ui-heading level="2">Cards and layout</ui-heading>
+      <ui-grid columns="1" columns-m="2" gap="small">
+        <ui-card variant="primary" hover>
+          <ui-heading slot="header" level="3">Named slots</ui-heading>
+          <ui-text><code>slot="header"</code> and <code>slot="footer"</code> work as in plain HTML.</ui-text>
+          <div slot="footer"><ui-button size="small">Action</ui-button></div>
+        </ui-card>
+        <ui-card>
+          <ui-heading slot="header" level="3">Server-rendered</ui-heading>
+          <ui-text>Astro writes the children in the HTML; the component upgrades in the browser.</ui-text>
+        </ui-card>
+      </ui-grid>
+    </section>
+
+    <section class="block" id="code">
+      <ui-heading level="2">Code</ui-heading>
+      <ui-code-block language="html" code={usage}></ui-code-block>
+    </section>
+
+    <section class="block" id="dialogs">
+      <ui-heading level="2">Dialogs and notifications</ui-heading>
+      <div class="row">
+        <ui-button data-ui-toggle="astro-modal" variant="primary">Open modal</ui-button>
+        <ui-button id="notify">Show notification</ui-button>
+      </div>
+      <ui-modal id="astro-modal" size="large">
+        <ui-heading slot="header" level="2">Hello from Astro</ui-heading>
+        <ui-text>No JavaScript is needed to open it: <code>data-ui-toggle</code> is enough.</ui-text>
+        <div slot="footer"><ui-button data-ui-toggle="astro-modal">Close</ui-button></div>
+      </ui-modal>
+    </section>
+
+    <section class="block" id="theme">
+      <ui-heading level="2">Theme</ui-heading>
+      <div class="stack">
+        <ui-select id="theme" label="Theme" value="latte" placeholder="Select a theme" options={JSON.stringify(themes)}></ui-select>
+      </div>
+    </section>
+  </ui-container>
+
+  <!-- Astro no enlaza eventos en las plantillas: los eventos se escuchan desde un <script> -->
+  <script>
+    // Esta página usa el paquete entero: la entrada principal registra los 24 componentes
+    import 'giselo-package-frontend';
+    import 'giselo-package-frontend/icons';
+    import { clearErrorsOnInput, notify, setTheme, validateForm } from 'giselo-package-frontend';
+
+    const form = document.querySelector<HTMLFormElement>('#signup');
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (validateForm(form)) notify({ message: 'Sent', status: 'success' });
+    });
+    if (form) clearErrorsOnInput(form);
+
+    document.querySelector('#notify')?.addEventListener('click', () => {
+      notify({ message: 'Hello from Astro', status: 'primary' });
+    });
+
+    document.querySelector('#theme')?.addEventListener('change', (event) => {
+      setTheme((event.target as HTMLElement & { value: string }).value);
+    });
+  </script>
+</Base>

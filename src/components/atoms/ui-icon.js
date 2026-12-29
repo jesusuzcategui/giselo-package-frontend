@@ -3,6 +3,7 @@ import { LitElement, html, css, nothing } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { getIcon } from '../../icons/registry.js';
 import { escape } from '../../utils/escape.js';
+import { jsonAttribute } from '../../utils/json-attribute.js';
 
 // Convierte un icono de Lucide ([[etiqueta, atributos], …]) en el contenido de un <svg>
 export function iconMarkup(node) {
@@ -21,6 +22,7 @@ export function iconMarkup(node) {
 //
 // <ui-icon name="search"></ui-icon>                 → por nombre (registrado en src/icons/index.js)
 // <ui-icon .icon=${Search} size="24"></ui-icon>     → importado directamente de 'lucide'
+// <ui-icon icon='[["path",{"d":"M18 6 6 18"}]]'></ui-icon> → el mismo icono como atributo JSON (Astro y otros)
 // <ui-icon name="trash-2" label="Eliminar"></ui-icon> → con label es una imagen accesible; sin él, decorativo
 //
 // Color: hereda el del texto (currentColor). Tamaño: --ui-icon-size (20px) o el atributo size (px).
@@ -28,7 +30,9 @@ export function iconMarkup(node) {
 export class UiIcon extends LitElement {
   static properties = {
     name: { reflect: true },
-    icon: { attribute: false },
+    // Propiedad (nodo de Lucide) o atributo con el mismo JSON
+    // (null, y no undefined: el valor por defecto del conversor solo se aplica si no se pasa nada)
+    icon: { converter: jsonAttribute({ name: 'ui-icon', fallback: null }) },
     size: { type: Number },
     label: {},
   };

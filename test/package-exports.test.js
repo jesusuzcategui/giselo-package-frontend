@@ -42,16 +42,26 @@ describe('package.json', () => {
     expect(pkg.type).toBe('module');
   });
 
+  it('declares its version, author, homepage and repository', () => {
+    expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(pkg.author).toMatchObject({ name: expect.any(String), url: 'https://jesusuzcategui.com' });
+    expect(pkg.homepage).toBe('https://jesusuzcategui.github.io/giselo-package-frontend/');
+    expect(pkg.repository.url).toContain('jesusuzcategui/giselo-package-frontend');
+  });
+
   it('keeps Lit as a peer dependency (one single Lit instance per app)', () => {
     expect(pkg.peerDependencies).toHaveProperty('lit');
     expect(pkg.dependencies).not.toHaveProperty('lit');
   });
 
-  // Cada ruta de `exports` debe apuntar a algo que existe: un archivo, o el directorio de un comodín
+  // Cada ruta de `exports` debe apuntar a algo que existe: un archivo, o el directorio de un comodín.
+  // Una entrada puede ser condicional ({ types, default }): se comprueban todas sus rutas.
   it.each(Object.entries(pkg.exports))('exports %s → %s', (_subpath, target) => {
-    const path = join(ROOT, target);
+    for (const file of typeof target === 'string' ? [target] : Object.values(target)) {
+      const path = join(ROOT, file);
 
-    expect(existsSync(target.endsWith('*') ? join(path, '..') : path), `${target} no existe`).toBe(true);
+      expect(existsSync(file.endsWith('*') ? join(path, '..') : path), `${file} no existe`).toBe(true);
+    }
   });
 
   it('ships the source it exports', () => {

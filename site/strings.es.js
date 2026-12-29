@@ -121,6 +121,17 @@ try {
 }`,
       },
       {
+        title: 'Astro',
+        text: 'Una integración inyecta en todas las páginas los estilos base, el módulo del paquete y el tema, y los tipos generados dan atributos a las etiquetas ui-*. Como Astro solo escribe atributos, las propiedades con datos van en JSON (options, icon) y los eventos se escuchan desde un <script>.',
+        language: 'js',
+        code: `// astro.config.mjs
+import giseloPackageFrontend from 'giselo-package-frontend/astro';
+
+export default defineConfig({
+  integrations: [giseloPackageFrontend({ theme: 'latte', icons: true })],
+});`,
+      },
+      {
         title: 'Bloques de código',
         text: 'ui-code-block muestra código como texto (nunca lo interpreta) con un botón de copiar. Esta misma página lo usa para todos los ejemplos.',
         language: 'js',
@@ -131,6 +142,7 @@ html\`<ui-code-block language="html" .code=\${'<ui-button>Guardar</ui-button>'}>
     ],
   },
   footer: {
+    author: 'Autor',
     repository: 'Repositorio',
     page: 'Página',
     creditLead: 'Inspirado en',

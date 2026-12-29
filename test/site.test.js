@@ -6,7 +6,7 @@ import '../src/index.js';
 import '../site/site-app.js';
 import { CATALOG as CATALOG_EN } from '../site/catalog.en.js';
 import { CATALOG as CATALOG_ES } from '../site/catalog.es.js';
-import { INSPIRATION_URL, REPO, REPO_URL } from '../site/constants.js';
+import { AUTHOR, INSPIRATION_URL, REPO, REPO_URL, SOCIALS } from '../site/constants.js';
 import { apiRows } from '../site/api.js';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -75,11 +75,13 @@ describe('site/api.js', () => {
     expect(rows.find((row) => row.name === 'disabled')).toMatchObject({ type: 'boolean', default: 'false' });
   });
 
-  it('skips the internal state and marks the property-only API', () => {
+  // Astro y otros frameworks solo escriben atributos: las propiedades con datos aceptan JSON en un atributo
+  it('skips the internal state and documents the JSON attributes', () => {
     const rows = apiRows({ tag: 'ui-select' });
 
     expect(rows.some((row) => row.name.startsWith('_'))).toBe(false);
-    expect(rows.find((row) => row.name === '.options')).toMatchObject({ kind: 'propiedad' });
+    expect(rows.find((row) => row.name === 'options')).toMatchObject({ kind: 'atributo', type: 'json' });
+    expect(apiRows({ tag: 'ui-icon' }).find((row) => row.name === 'icon')).toMatchObject({ kind: 'atributo', type: 'json' });
   });
 
   it('merges the catalog data into the row that already comes from the class', () => {
@@ -138,6 +140,16 @@ describe.each([
     expect(links).toContain(REPO_URL);
     expect(links).toContain(INSPIRATION_URL);
     expect(app.textContent).toMatch(credit);
+  });
+
+  it('credits the author and links their profiles', async () => {
+    const app = await mount(lang);
+    // link.href normaliza la URL (añade la barra final a un dominio sin ruta)
+    const links = [...app.querySelectorAll('a')].map((link) => link.href.replace(/\/$/, ''));
+
+    expect(app.textContent).toContain(AUTHOR.name);
+    expect(links).toContain(AUTHOR.url);
+    for (const social of SOCIALS) expect(links, social.name).toContain(social.url);
   });
 
   it('offers the 8 themes in a selector', async () => {
