@@ -73,7 +73,7 @@ Icono de Lucide con trazo fino y fijo, que no engorda al agrandarlo.
 
 **Notas:**
 - Sin label es decorativo (aria-hidden); con label se anuncia como imagen.
-- Los iconos por nombre hay que registrarlos: import 'giselo-package-frontend/icons' o registerIcons({ … }).
+- Los iconos por nombre hay que registrarlos: import '@jesusuzcategui/giselo-package-frontend/icons' o registerIcons({ … }).
 
 ### `ui-button`
 
@@ -558,7 +558,7 @@ Barra de navegación con zonas logo / left / center / right y menú móvil.
 Notificación (toast). Normalmente se crea con notify(), que devuelve el elemento como control.
 
 ```js
-import { notify } from 'giselo-package-frontend';
+import { notify } from '@jesusuzcategui/giselo-package-frontend';
 
 const n = notify({ message: 'Guardado', status: 'success' });
 n.closed.then((reason) => console.log('cerrada por', reason)); // timeout | button | escape | api

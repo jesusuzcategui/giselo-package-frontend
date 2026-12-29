@@ -125,9 +125,9 @@ const usage = '<ui-button variant="primary">Save</ui-button>';
   <!-- Astro no enlaza eventos en las plantillas: los eventos se escuchan desde un <script> -->
   <script>
     // Esta página usa el paquete entero: la entrada principal registra los 24 componentes
-    import 'giselo-package-frontend';
-    import 'giselo-package-frontend/icons';
-    import { clearErrorsOnInput, notify, setTheme, validateForm } from 'giselo-package-frontend';
+    import '@jesusuzcategui/giselo-package-frontend';
+    import '@jesusuzcategui/giselo-package-frontend/icons';
+    import { clearErrorsOnInput, notify, setTheme, validateForm } from '@jesusuzcategui/giselo-package-frontend';
 
     const form = document.querySelector<HTMLFormElement>('#signup');
     form?.addEventListener('submit', (event) => {

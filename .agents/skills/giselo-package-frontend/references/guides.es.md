@@ -4,14 +4,14 @@
 
 | Subruta | Qué expone |
 |---|---|
-| `giselo-package-frontend` | Todos los componentes y la API pública (`src/index.js`) |
-| `giselo-package-frontend/components/*` | Un componente concreto (p. ej. `components/atoms/ui-button.js`) |
-| `giselo-package-frontend/styles/*` | `tokens.css`, `themes.css`, `shared.js`, `breakpoints.js` |
-| `giselo-package-frontend/icons` | Registra el conjunto de iconos por defecto (41 iconos de Lucide) |
-| `giselo-package-frontend/icons/registry` y `/icons/lucide` | `registerIcons` y los iconos sueltos de Lucide |
-| `giselo-package-frontend/services/*`, `/controllers/*`, `/utils/*` | Temas, `ApiService`, controllers y utilidades |
+| `@jesusuzcategui/giselo-package-frontend` | Todos los componentes y la API pública (`src/index.js`) |
+| `@jesusuzcategui/giselo-package-frontend/components/*` | Un componente concreto (p. ej. `components/atoms/ui-button.js`) |
+| `@jesusuzcategui/giselo-package-frontend/styles/*` | `tokens.css`, `themes.css`, `shared.js`, `breakpoints.js` |
+| `@jesusuzcategui/giselo-package-frontend/icons` | Registra el conjunto de iconos por defecto (41 iconos de Lucide) |
+| `@jesusuzcategui/giselo-package-frontend/icons/registry` y `/icons/lucide` | `registerIcons` y los iconos sueltos de Lucide |
+| `@jesusuzcategui/giselo-package-frontend/services/*`, `/controllers/*`, `/utils/*` | Temas, `ApiService`, controllers y utilidades |
 
-Cargar un solo componente (`import 'giselo-package-frontend/components/atoms/ui-button.js'`) registra solo ese
+Cargar un solo componente (`import '@jesusuzcategui/giselo-package-frontend/components/atoms/ui-button.js'`) registra solo ese
 custom element: más ligero que importar el paquete entero.
 
 ## Temas
@@ -20,7 +20,7 @@ Ocho temas: `mocha` (oscuro, por defecto), `latte`, `dracula`, `gruvbox`, `everf
 `green-clear`. Solo cambian los tokens semánticos `--ui-*`.
 
 ```js
-import { setTheme, getTheme, THEMES } from 'giselo-package-frontend';
+import { setTheme, getTheme, THEMES } from '@jesusuzcategui/giselo-package-frontend';
 
 setTheme('nord');   // aplica el tema, lo guarda en localStorage y emite `ui-theme-change` en window
 getTheme();         // id del tema aplicado
@@ -49,7 +49,7 @@ disabled>` ancestro) y se limpian con `form.reset()`. Emiten `change` (burbujea)
 ```
 
 ```js
-import { validateForm, clearErrorsOnInput } from 'giselo-package-frontend';
+import { validateForm, clearErrorsOnInput } from '@jesusuzcategui/giselo-package-frontend';
 
 function onSubmit(event) {
   event.preventDefault();
@@ -65,10 +65,10 @@ inválido). `hide-label` oculta el label a la vista y lo mantiene para lectores 
 ## Iconos
 
 ```js
-import 'giselo-package-frontend/icons'; // conjunto por defecto: <ui-icon name="search">
+import '@jesusuzcategui/giselo-package-frontend/icons'; // conjunto por defecto: <ui-icon name="search">
 
-import { registerIcons } from 'giselo-package-frontend';
-import { Search } from 'giselo-package-frontend/icons/lucide';
+import { registerIcons } from '@jesusuzcategui/giselo-package-frontend';
+import { Search } from '@jesusuzcategui/giselo-package-frontend/icons/lucide';
 registerIcons({ search: Search });
 ```
 
@@ -90,7 +90,7 @@ registerIcons({ search: Search });
 ```
 
 ```js
-import { openModal, confirmModal, alertModal, notify, closeAll } from 'giselo-package-frontend';
+import { openModal, confirmModal, alertModal, notify, closeAll } from '@jesusuzcategui/giselo-package-frontend';
 
 if (await confirmModal({ title: 'Eliminar', message: '¿Seguro?', danger: true })) {
   const aviso = notify({ message: 'Eliminado', status: 'success' }); // status: default | primary | success | warning | danger
@@ -113,7 +113,7 @@ API de `ui-modal` y `ui-drawer`: `show()`, `hide(reason?)` y `toggle()` devuelve
 ## ApiService (utilidad opcional)
 
 ```js
-import { ApiService, ApiError, apiContext } from 'giselo-package-frontend';
+import { ApiService, ApiError, apiContext } from '@jesusuzcategui/giselo-package-frontend';
 
 const api = new ApiService({ baseURL: 'https://api.ejemplo.com' }); // por defecto: VITE_API_URL o '/api'
 const usuario = await api.get('/usuarios/1');
@@ -163,7 +163,7 @@ para hijos iguales o `span` (1–12) en cada hijo; ambos con variantes `-s`, `-m
 ```js
 // astro.config.mjs
 import { defineConfig } from 'astro/config';
-import giseloPackageFrontend from 'giselo-package-frontend/astro';
+import giseloPackageFrontend from '@jesusuzcategui/giselo-package-frontend/astro';
 
 export default defineConfig({
   integrations: [giseloPackageFrontend({ theme: 'latte', icons: true })],
@@ -175,13 +175,13 @@ La integración inyecta en todas las páginas los estilos base (`tokens.css` y `
 registran además los iconos por nombre.
 
 Con `script: false` la integración no registra el paquete: cada página importa solo lo que usa, con rutas profundas
-(`giselo-package-frontend/components/atoms/ui-button.js`). Cada archivo registra su custom element y arrastra lo que
+(`@jesusuzcategui/giselo-package-frontend/components/atoms/ui-button.js`). Cada archivo registra su custom element y arrastra lo que
 necesita; la entrada principal registra los 24. Para un solo icono, mejor `registerIcons({ search: Search })` que
 `icons: true`.
 
 ```ts
 // src/env.d.ts
-/// <reference types="giselo-package-frontend/astro/types" />
+/// <reference types="@jesusuzcategui/giselo-package-frontend/astro/types" />
 ```
 
 Astro solo escribe atributos, así que:

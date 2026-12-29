@@ -48,9 +48,9 @@ with Lighthouse on the production build.
 
 ## Install as a package
 
-This repository is a **development package**: it is installed from a local folder or from the git repository and
-exposes the components so they can be used in other projects. It is public and open source (MIT license), but it is
-not published to npm (`"private": true`).
+This repository is a **development package** published to **GitHub Packages** (GitHub's npm registry): it is
+installed with `npm install` from the registry or, with no registry, from git or from a local folder. It is public and
+open source (MIT license).
 
 - Repository: <https://github.com/jesusuzcategui/giselo-package-frontend> · License: [MIT](LICENSE)
 - Project page (GitHub Pages): <https://jesusuzcategui.github.io/giselo-package-frontend/> — in English by default and in Spanish at <https://jesusuzcategui.github.io/giselo-package-frontend/es.html>
@@ -60,15 +60,27 @@ with Lit, not a copy or a fork.
 
 ### Installation
 
-```bash
-# From a local folder (npm creates a symlink: changes show up immediately)
-npm install ../giselo-package-frontend
+From GitHub Packages (a token with `read:packages` is needed in the `.npmrc`, even for public packages):
 
-# Or from the repository, pinning a branch, tag or commit
+```bash
+# .npmrc of the consuming project
+@jesusuzcategui:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+
+npm install @jesusuzcategui/giselo-package-frontend
+```
+
+With no registry and no token (the repository is public):
+
+```bash
+# Over HTTPS
+npm install github:jesusuzcategui/giselo-package-frontend
+
+# Or over SSH, pinning a branch, tag or commit
 npm install git+ssh://git@github.com/jesusuzcategui/giselo-package-frontend.git#main
 
-# Or over HTTPS, with no credentials (the repository is public)
-npm install github:jesusuzcategui/giselo-package-frontend
+# Or from a local folder (npm creates a symlink: changes show up immediately)
+npm install ../giselo-package-frontend
 ```
 
 `lit` and `@lit/context` are *peer* dependencies: they are installed in the project that consumes the package, so the
@@ -81,10 +93,10 @@ npm install lit @lit/context
 ### Usage
 
 ```js
-import 'giselo-package-frontend';                     // registers the 24 components
-import 'giselo-package-frontend/styles/tokens.css';   // design tokens
-import 'giselo-package-frontend/styles/themes.css';   // the 8 themes
-import 'giselo-package-frontend/icons';               // icons by name (optional)
+import '@jesusuzcategui/giselo-package-frontend';                     // registers the 24 components
+import '@jesusuzcategui/giselo-package-frontend/styles/tokens.css';   // design tokens
+import '@jesusuzcategui/giselo-package-frontend/styles/themes.css';   // the 8 themes
+import '@jesusuzcategui/giselo-package-frontend/icons';               // icons by name (optional)
 ```
 
 ```html
@@ -94,18 +106,18 @@ import 'giselo-package-frontend/icons';               // icons by name (optional
 You can also load a single component, or use the API from JavaScript:
 
 ```js
-import 'giselo-package-frontend/components/atoms/ui-button.js'; // only <ui-button>
-import { notify, setTheme, openModal, ApiService } from 'giselo-package-frontend';
+import '@jesusuzcategui/giselo-package-frontend/components/atoms/ui-button.js'; // only <ui-button>
+import { notify, setTheme, openModal, ApiService } from '@jesusuzcategui/giselo-package-frontend';
 ```
 
 | Subpath | What it exposes |
 |---|---|
-| `giselo-package-frontend` | Every component and the public API (`src/index.js`) |
-| `giselo-package-frontend/components/*` | A single component (e.g. `components/atoms/ui-button.js`) |
-| `giselo-package-frontend/styles/*` | `tokens.css`, `themes.css`, `shared.js` and `breakpoints.js` |
-| `giselo-package-frontend/icons` | Registers the default icon set (41 Lucide icons) |
-| `giselo-package-frontend/icons/registry` and `/icons/lucide` | `registerIcons` and individual Lucide icons |
-| `giselo-package-frontend/services/*`, `/controllers/*`, `/utils/*` | Themes, `ApiService`, controllers and utilities |
+| `@jesusuzcategui/giselo-package-frontend` | Every component and the public API (`src/index.js`) |
+| `@jesusuzcategui/giselo-package-frontend/components/*` | A single component (e.g. `components/atoms/ui-button.js`) |
+| `@jesusuzcategui/giselo-package-frontend/styles/*` | `tokens.css`, `themes.css`, `shared.js` and `breakpoints.js` |
+| `@jesusuzcategui/giselo-package-frontend/icons` | Registers the default icon set (41 Lucide icons) |
+| `@jesusuzcategui/giselo-package-frontend/icons/registry` and `/icons/lucide` | `registerIcons` and individual Lucide icons |
+| `@jesusuzcategui/giselo-package-frontend/services/*`, `/controllers/*`, `/utils/*` | Themes, `ApiService`, controllers and utilities |
 
 Keep in mind:
 
@@ -118,7 +130,7 @@ Keep in mind:
 
 ```js
 // astro.config.mjs
-import giseloPackageFrontend from 'giselo-package-frontend/astro';
+import giseloPackageFrontend from '@jesusuzcategui/giselo-package-frontend/astro';
 
 export default defineConfig({
   integrations: [giseloPackageFrontend({ theme: 'latte', icons: true })],
@@ -126,7 +138,7 @@ export default defineConfig({
 ```
 
 The integration injects into every page the base styles, the package module and, with `theme`, the theme before
-painting. The types of the `ui-*` tags are enabled with `/// <reference types="giselo-package-frontend/astro/types" />`
+painting. The types of the `ui-*` tags are enabled with `/// <reference types="@jesusuzcategui/giselo-package-frontend/astro/types" />`
 in `src/env.d.ts`. Since Astro only writes attributes, properties that carry data go as JSON in the attribute with the
 same name (`options` on `ui-select`, `icon` on `ui-icon`) and events are listened to from a `<script>`.
 
@@ -134,12 +146,12 @@ If you only want some components, pass `script: false` and import in each page w
 
 ```astro
 <script>
-  import 'giselo-package-frontend/components/atoms/ui-button.js';
-  import 'giselo-package-frontend/components/organisms/ui-modal.js';
+  import '@jesusuzcategui/giselo-package-frontend/components/atoms/ui-button.js';
+  import '@jesusuzcategui/giselo-package-frontend/components/organisms/ui-modal.js';
 </script>
 ```
 
-Each file registers its own custom element and pulls in what it needs; the package entry (`giselo-package-frontend`)
+Each file registers its own custom element and pulls in what it needs; the package entry (`@jesusuzcategui/giselo-package-frontend`)
 registers all 24. The example in the repository has both pages: `index.astro` (whole package) and `about.astro`
 (selective imports, which checks with `customElements.get()` what got registered).
 
@@ -274,7 +286,6 @@ VITE_API_URL=https://api.example.com
 ├── vite-plugins/             inline-css.js, seo-pages.js
 ├── public/                   og-image.png, sample images
 ├── test/                     Mirrors src/ (plus design rules, SEO, build plugins, Vercel config)
-├── docs/                     project.md (history, in Spanish), validacion/ (evidence)
 ├── index.html                Entry HTML (applies the saved theme before painting)
 ├── vite.config.js
 └── vercel.json               Rewrites per route + SPA fallback
@@ -536,7 +547,6 @@ The frontend is a static site. It is ready for **Vercel**:
 
 - This branch is updated by merging `main` whenever the components change (`git merge main`).
 - Building the actual application on top of the design system.
-- Pending items are listed in [`docs/project.md`](docs/project.md#pendientes).
 
 ---
 
@@ -553,6 +563,4 @@ The frontend is a static site. It is ready for **Vercel**:
 
 ## More documentation
 
-- [`docs/project.md`](docs/project.md): full project history, decisions, findings and pending items (in Spanish).
-- [`Agents.md`](Agents.md): collaboration rules for this project.
 - The living catalog: `/docs/atomic-design`.

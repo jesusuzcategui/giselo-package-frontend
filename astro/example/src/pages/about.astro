@@ -31,7 +31,7 @@ const usage = '<ui-button variant="primary">Hello</ui-button>';
           copy-label="Copy"
           copied-label="Copied"
           code-label="Code"
-          code={imported.map((file) => `import 'giselo-package-frontend/${file}';`).join('\n')}
+          code={imported.map((file) => `import '@jesusuzcategui/giselo-package-frontend/${file}';`).join('\n')}
         ></ui-code-block>
         <ui-text>
           Each file registers its own custom element and pulls in what it needs: <code>ui-code-block</code> brings
@@ -67,15 +67,15 @@ const usage = '<ui-button variant="primary">Hello</ui-button>';
 
   <script>
     // Solo lo necesario: cada import registra su custom element
-    import 'giselo-package-frontend/components/atoms/ui-heading.js';
-    import 'giselo-package-frontend/components/atoms/ui-text.js';
-    import 'giselo-package-frontend/components/atoms/ui-button.js';
-    import 'giselo-package-frontend/components/organisms/ui-card.js';
-    import 'giselo-package-frontend/components/molecules/ui-code-block.js';
-    import 'giselo-package-frontend/components/organisms/ui-notification.js';
-    import { registerIcons } from 'giselo-package-frontend/icons/registry';
-    import { ExternalLink } from 'giselo-package-frontend/icons/lucide';
-    import { notify } from 'giselo-package-frontend/components/organisms/ui-notification.js';
+    import '@jesusuzcategui/giselo-package-frontend/components/atoms/ui-heading.js';
+    import '@jesusuzcategui/giselo-package-frontend/components/atoms/ui-text.js';
+    import '@jesusuzcategui/giselo-package-frontend/components/atoms/ui-button.js';
+    import '@jesusuzcategui/giselo-package-frontend/components/organisms/ui-card.js';
+    import '@jesusuzcategui/giselo-package-frontend/components/molecules/ui-code-block.js';
+    import '@jesusuzcategui/giselo-package-frontend/components/organisms/ui-notification.js';
+    import { registerIcons } from '@jesusuzcategui/giselo-package-frontend/icons/registry';
+    import { ExternalLink } from '@jesusuzcategui/giselo-package-frontend/icons/lucide';
+    import { notify } from '@jesusuzcategui/giselo-package-frontend/components/organisms/ui-notification.js';
 
     // Un solo icono por nombre, en vez del conjunto por defecto
     registerIcons({ 'external-link': ExternalLink });

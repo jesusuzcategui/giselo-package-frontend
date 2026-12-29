@@ -9,7 +9,20 @@ import '../src/icons/index.js';
 import { THEMES, getTheme, setTheme } from '../src/services/theme.js';
 import { notify } from '../src/components/organisms/ui-notification.js';
 import { apiRows } from './api.js';
-import { AUTHOR, INSPIRATION_URL, INSTALL, INSTALL_LOCAL, INSTALL_PUBLIC, PEERS, REPO, REPO_URL, SITE_URL, SOCIALS } from './constants.js';
+import {
+  AUTHOR,
+  INSPIRATION_URL,
+  INSTALL,
+  INSTALL_LOCAL,
+  INSTALL_NPM,
+  INSTALL_PUBLIC,
+  NPMRC,
+  PEERS,
+  REPO,
+  REPO_URL,
+  SITE_URL,
+  SOCIALS,
+} from './constants.js';
 import { CATALOG as CATALOG_EN } from './catalog.en.js';
 import { CATALOG as CATALOG_ES } from './catalog.es.js';
 import { STRINGS as STRINGS_EN } from './strings.en.js';
@@ -185,7 +198,7 @@ export class SiteApp extends LitElement {
             <ui-icon name="external-link"></ui-icon> ${hero.repo}
           </a>
         </div>
-        ${this.#codeBlock({ language: 'bash', code: INSTALL })}
+        ${this.#codeBlock({ language: 'bash', code: INSTALL_NPM })}
         <ui-text variant="small">${hero.repoNoteBefore} <code>${INSTALL_PUBLIC}</code>${hero.repoNoteAfter}</ui-text>
         <p class="credit">
           ${hero.creditLead}
@@ -206,18 +219,25 @@ export class SiteApp extends LitElement {
 
         <div class="doc">
           <ui-heading level="3">${install.step1}</ui-heading>
-          ${this.#codeBlock({ language: 'bash', code: INSTALL })}
-          ${this.#codeBlock({ language: 'bash', code: `${install.localComment}\n${INSTALL_LOCAL}` })}
+          <ui-text>${inlineCode(install.registryNote)}</ui-text>
+          ${this.#codeBlock({ language: 'bash', code: NPMRC })}
         </div>
 
         <div class="doc">
           <ui-heading level="3">${install.step2}</ui-heading>
+          ${this.#codeBlock({ language: 'bash', code: INSTALL_NPM })}
+          ${this.#codeBlock({ language: 'bash', code: `${install.alternativesComment}\n${INSTALL_PUBLIC}\n${INSTALL}` })}
+          ${this.#codeBlock({ language: 'bash', code: `${install.localComment}\n${INSTALL_LOCAL}` })}
+        </div>
+
+        <div class="doc">
+          <ui-heading level="3">${install.step3}</ui-heading>
           <ui-text>${inlineCode(install.peersNote)}</ui-text>
           ${this.#codeBlock({ language: 'bash', code: PEERS })}
         </div>
 
         <div class="doc">
-          <ui-heading level="3">${install.step3}</ui-heading>
+          <ui-heading level="3">${install.step4}</ui-heading>
           ${this.#codeBlock({ language: 'js', code: install.imports(this.#count) })}
           ${this.#codeBlock({ language: 'html', code: install.usage })}
           <ui-text variant="small">${inlineCode(install.bundlerNote)}</ui-text>

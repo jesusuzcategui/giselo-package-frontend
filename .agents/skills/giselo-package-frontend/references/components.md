@@ -73,7 +73,7 @@ Lucide icon with a thin, fixed stroke that does not get thicker when enlarged.
 
 **Notes:**
 - Without label it is decorative (aria-hidden); with label it is announced as an image.
-- Icons by name must be registered: import 'giselo-package-frontend/icons' or registerIcons({ … }).
+- Icons by name must be registered: import '@jesusuzcategui/giselo-package-frontend/icons' or registerIcons({ … }).
 
 ### `ui-button`
 
@@ -558,7 +558,7 @@ Navigation bar with logo / left / center / right zones and a mobile menu.
 Notification (toast). It is usually created with notify(), which returns the element as a control.
 
 ```js
-import { notify } from 'giselo-package-frontend';
+import { notify } from '@jesusuzcategui/giselo-package-frontend';
 
 const n = notify({ message: 'Saved', status: 'success' });
 n.closed.then((reason) => console.log('closed by', reason)); // timeout | button | escape | api

@@ -4,14 +4,14 @@
 
 | Subpath | What it exposes |
 |---|---|
-| `giselo-package-frontend` | Every component and the public API (`src/index.js`) |
-| `giselo-package-frontend/components/*` | A single component (e.g. `components/atoms/ui-button.js`) |
-| `giselo-package-frontend/styles/*` | `tokens.css`, `themes.css`, `shared.js`, `breakpoints.js` |
-| `giselo-package-frontend/icons` | Registers the default icon set (41 Lucide icons) |
-| `giselo-package-frontend/icons/registry` and `/icons/lucide` | `registerIcons` and individual Lucide icons |
-| `giselo-package-frontend/services/*`, `/controllers/*`, `/utils/*` | Themes, `ApiService`, controllers and utilities |
+| `@jesusuzcategui/giselo-package-frontend` | Every component and the public API (`src/index.js`) |
+| `@jesusuzcategui/giselo-package-frontend/components/*` | A single component (e.g. `components/atoms/ui-button.js`) |
+| `@jesusuzcategui/giselo-package-frontend/styles/*` | `tokens.css`, `themes.css`, `shared.js`, `breakpoints.js` |
+| `@jesusuzcategui/giselo-package-frontend/icons` | Registers the default icon set (41 Lucide icons) |
+| `@jesusuzcategui/giselo-package-frontend/icons/registry` and `/icons/lucide` | `registerIcons` and individual Lucide icons |
+| `@jesusuzcategui/giselo-package-frontend/services/*`, `/controllers/*`, `/utils/*` | Themes, `ApiService`, controllers and utilities |
 
-Loading a single component (`import 'giselo-package-frontend/components/atoms/ui-button.js'`) registers only that custom
+Loading a single component (`import '@jesusuzcategui/giselo-package-frontend/components/atoms/ui-button.js'`) registers only that custom
 element: lighter than importing the whole package.
 
 ## Themes
@@ -20,7 +20,7 @@ Eight themes: `mocha` (dark, the default), `latte`, `dracula`, `gruvbox`, `everf
 `green-clear`. They only change the semantic `--ui-*` tokens.
 
 ```js
-import { setTheme, getTheme, THEMES } from 'giselo-package-frontend';
+import { setTheme, getTheme, THEMES } from '@jesusuzcategui/giselo-package-frontend';
 
 setTheme('nord');   // applies the theme, saves it in localStorage and emits `ui-theme-change` on window
 getTheme();         // id of the applied theme
@@ -49,7 +49,7 @@ counterparts: they submit their value with `name`, honor `required` and `disable
 ```
 
 ```js
-import { validateForm, clearErrorsOnInput } from 'giselo-package-frontend';
+import { validateForm, clearErrorsOnInput } from '@jesusuzcategui/giselo-package-frontend';
 
 function onSubmit(event) {
   event.preventDefault();
@@ -65,10 +65,10 @@ invalid). `hide-label` hides the label visually and keeps it for screen readers.
 ## Icons
 
 ```js
-import 'giselo-package-frontend/icons'; // default set: <ui-icon name="search">
+import '@jesusuzcategui/giselo-package-frontend/icons'; // default set: <ui-icon name="search">
 
-import { registerIcons } from 'giselo-package-frontend';
-import { Search } from 'giselo-package-frontend/icons/lucide';
+import { registerIcons } from '@jesusuzcategui/giselo-package-frontend';
+import { Search } from '@jesusuzcategui/giselo-package-frontend/icons/lucide';
 registerIcons({ search: Search });
 ```
 
@@ -90,7 +90,7 @@ registerIcons({ search: Search });
 ```
 
 ```js
-import { openModal, confirmModal, alertModal, notify, closeAll } from 'giselo-package-frontend';
+import { openModal, confirmModal, alertModal, notify, closeAll } from '@jesusuzcategui/giselo-package-frontend';
 
 if (await confirmModal({ title: 'Delete', message: 'Are you sure?', danger: true })) {
   const notice = notify({ message: 'Deleted', status: 'success' }); // status: default | primary | success | warning | danger
@@ -114,7 +114,7 @@ HTML.
 ## ApiService (optional utility)
 
 ```js
-import { ApiService, ApiError, apiContext } from 'giselo-package-frontend';
+import { ApiService, ApiError, apiContext } from '@jesusuzcategui/giselo-package-frontend';
 
 const api = new ApiService({ baseURL: 'https://api.example.com' }); // default: VITE_API_URL or '/api'
 const user = await api.get('/users/1');
@@ -165,7 +165,7 @@ painted twice. It emits `ui-copy` (with `detail.code`) after copying. Labels are
 ```js
 // astro.config.mjs
 import { defineConfig } from 'astro/config';
-import giseloPackageFrontend from 'giselo-package-frontend/astro';
+import giseloPackageFrontend from '@jesusuzcategui/giselo-package-frontend/astro';
 
 export default defineConfig({
   integrations: [giseloPackageFrontend({ theme: 'latte', icons: true })],
@@ -177,13 +177,13 @@ The integration injects into every page the base styles (`tokens.css` and `theme
 registers the icons by name.
 
 With `script: false` the integration registers nothing: each page imports only what it uses, with deep paths
-(`giselo-package-frontend/components/atoms/ui-button.js`). Each file registers its own custom element and pulls in what
+(`@jesusuzcategui/giselo-package-frontend/components/atoms/ui-button.js`). Each file registers its own custom element and pulls in what
 it needs; the package entry registers all 24. For a single icon, `registerIcons({ search: Search })` is better than
 `icons: true`.
 
 ```ts
 // src/env.d.ts
-/// <reference types="giselo-package-frontend/astro/types" />
+/// <reference types="@jesusuzcategui/giselo-package-frontend/astro/types" />
 ```
 
 Astro only writes attributes, so:

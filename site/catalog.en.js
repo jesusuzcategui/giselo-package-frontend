@@ -41,7 +41,7 @@ export const CATALOG = [
         ],
         notes: [
           'Without label it is decorative (aria-hidden); with label it is announced as an image.',
-          "Icons by name must be registered: import 'giselo-package-frontend/icons' or registerIcons({ … }).",
+          "Icons by name must be registered: import '@jesusuzcategui/giselo-package-frontend/icons' or registerIcons({ … }).",
         ],
       },
       {
@@ -229,7 +229,7 @@ export const CATALOG = [
         tag: 'ui-notification',
         description: 'Notification (toast). It is usually created with notify(), which returns the element as a control.',
         codes: [
-          { language: 'js', code: "import { notify } from 'giselo-package-frontend';\n\nconst n = notify({ message: 'Saved', status: 'success' });\nn.closed.then((reason) => console.log('closed by', reason)); // timeout | button | escape | api" },
+          { language: 'js', code: "import { notify } from '@jesusuzcategui/giselo-package-frontend';\n\nconst n = notify({ message: 'Saved', status: 'success' });\nn.closed.then((reason) => console.log('closed by', reason)); // timeout | button | escape | api" },
         ],
         values: { status: 'default | primary | success | warning | danger', timeout: 'ms until it closes itself (0 = it never closes itself)', group: 'group to close them together with closeAll(group)' },
         methods: ['close(reason?): Promise', 'closed: Promise<reason>'],

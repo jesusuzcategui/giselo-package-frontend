@@ -54,8 +54,8 @@ describe('astro/integration.js', () => {
   it('injects the base styles, the package and the theme script', () => {
     const { name, injected } = setup({ theme: 'latte' });
 
-    expect(name).toBe('giselo-package-frontend');
-    expect(pageScript(injected)).toContain("import 'giselo-package-frontend';");
+    expect(name).toBe('@jesusuzcategui/giselo-package-frontend');
+    expect(pageScript(injected)).toContain("import '@jesusuzcategui/giselo-package-frontend';");
     expect(inlineScripts(injected)).toContain('--ui-radius'); // tokens.css
     expect(inlineScripts(injected)).toContain('data-theme'); // themes.css
     expect(inlineScripts(injected)).toContain('dataset.theme'); // el script del tema
@@ -63,7 +63,7 @@ describe('astro/integration.js', () => {
 
   it('registers the default icons only when asked', () => {
     expect(pageScript(setup().injected)).not.toContain('/icons');
-    expect(pageScript(setup({ icons: true }).injected)).toContain("import 'giselo-package-frontend/icons';");
+    expect(pageScript(setup({ icons: true }).injected)).toContain("import '@jesusuzcategui/giselo-package-frontend/icons';");
   });
 
   it('injects nothing when everything is turned off', () => {
@@ -91,7 +91,7 @@ describe('astro/example', () => {
   it('is an Astro project that consumes the package from the repository', () => {
     const pkg = JSON.parse(readFileSync(join(EXAMPLE, 'package.json'), 'utf8'));
 
-    expect(pkg.dependencies['giselo-package-frontend']).toBe('file:../..');
+    expect(pkg.dependencies['@jesusuzcategui/giselo-package-frontend']).toBe('file:../..');
     expect(pkg.dependencies.astro).toBeDefined();
     expect(pkg.dependencies.lit).toBeDefined();
     expect(pkg.dependencies['@lit/context']).toBeDefined();
@@ -99,23 +99,23 @@ describe('astro/example', () => {
 
   it('uses the integration and the generated types', () => {
     expect(readFileSync(join(EXAMPLE, 'astro.config.mjs'), 'utf8')).toContain('giseloPackageFrontend(');
-    expect(readFileSync(join(EXAMPLE, 'src', 'env.d.ts'), 'utf8')).toContain('giselo-package-frontend/astro/types');
+    expect(readFileSync(join(EXAMPLE, 'src', 'env.d.ts'), 'utf8')).toContain('@jesusuzcategui/giselo-package-frontend/astro/types');
   });
 
   it('has an about page that imports only what it uses', () => {
     const page = readFileSync(join(EXAMPLE, 'src', 'pages', 'about.astro'), 'utf8');
 
     // Rutas profundas: nada de la entrada principal (que registraría los 24 componentes)
-    expect(page).not.toMatch(/from 'giselo-package-frontend';/);
-    expect(page).toContain("import 'giselo-package-frontend/components/atoms/ui-heading.js';");
-    expect(page).toContain("import 'giselo-package-frontend/components/organisms/ui-notification.js';");
+    expect(page).not.toMatch(/from '@jesusuzcategui\/giselo-package-frontend';/);
+    expect(page).toContain("import '@jesusuzcategui/giselo-package-frontend/components/atoms/ui-heading.js';");
+    expect(page).toContain("import '@jesusuzcategui/giselo-package-frontend/components/organisms/ui-notification.js';");
     expect(page).toContain('registerIcons'); // un solo icono, no el conjunto por defecto
     expect(page).toContain('customElements.get'); // la página comprueba qué se registró
   });
 
   it('lets each page register what it needs (script: false)', () => {
     expect(readFileSync(join(EXAMPLE, 'astro.config.mjs'), 'utf8')).toContain('script: false');
-    expect(readFileSync(join(EXAMPLE, 'src', 'pages', 'index.astro'), 'utf8')).toContain("import 'giselo-package-frontend';");
+    expect(readFileSync(join(EXAMPLE, 'src', 'pages', 'index.astro'), 'utf8')).toContain("import '@jesusuzcategui/giselo-package-frontend';");
   });
 
   it('shows JSON attributes, named slots and a script for events', () => {

@@ -2,7 +2,7 @@
 //
 // Tipos de las etiquetas ui-* para plantillas .astro. Astro solo escribe atributos: las propiedades
 // que aceptan datos (options, icon) se pasan como JSON en el atributo del mismo nombre.
-// Úsalo desde src/env.d.ts:  /// <reference types="giselo-package-frontend/astro" />
+// Úsalo desde src/env.d.ts:  /// <reference types="@jesusuzcategui/giselo-package-frontend/astro" />
 
 export {};
 

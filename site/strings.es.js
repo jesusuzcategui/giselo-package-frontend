@@ -20,24 +20,28 @@ export const STRINGS = {
     badges: (count) => ['Lit 3', `${count} componentes`, '8 temas', 'WCAG 2.1 AA', 'Sin framework'],
     cta: 'Ver componentes',
     repo: 'Repositorio',
-    repoNoteBefore: 'El repositorio es público: también puedes instalarlo por HTTPS con',
+    repoNoteBefore: 'Vive en GitHub Packages: necesita un token con read:packages. Sin token, instálalo desde git con',
     repoNoteAfter: '.',
     creditLead: 'Inspirado en',
     creditTail: '(getuikit.com): los componentes son una implementación propia en Web Components, no una copia.',
   },
   install: {
     title: 'Instalación',
-    lead: 'Desde una carpeta local, desde el repositorio git o, cuando sea público, por su nombre.',
-    step1: '1. Instalar el paquete',
+    lead: 'Desde GitHub Packages (con token), desde git o desde una carpeta local.',
+    step1: '1. Configurar el registro y el token',
+    registryNote:
+      'GitHub Packages pide un token con `read:packages` en el `.npmrc` del proyecto, también para paquetes públicos.',
+    step2: '2. Instalar el paquete',
+    alternativesComment: '# sin registro ni token (el repositorio es público): por HTTPS o por SSH',
     localComment: '# desde una carpeta local (enlace simbólico: los cambios se ven al instante)',
-    step2: '2. Instalar Lit',
+    step3: '3. Instalar Lit',
     peersNote:
       '`lit` y `@lit/context` son dependencias peer: se instalan en el proyecto que consume el paquete, para que haya una sola instancia de Lit en la app.',
-    step3: '3. Importar y usar',
-    imports: (count) => `import 'giselo-package-frontend';                     // registra los ${count} componentes
-import 'giselo-package-frontend/styles/tokens.css';   // tokens de diseño
-import 'giselo-package-frontend/styles/themes.css';   // los 8 temas
-import 'giselo-package-frontend/icons';               // iconos por nombre (opcional)`,
+    step4: '4. Importar y usar',
+    imports: (count) => `import '@jesusuzcategui/giselo-package-frontend';                     // registra los ${count} componentes
+import '@jesusuzcategui/giselo-package-frontend/styles/tokens.css';   // tokens de diseño
+import '@jesusuzcategui/giselo-package-frontend/styles/themes.css';   // los 8 temas
+import '@jesusuzcategui/giselo-package-frontend/icons';               // iconos por nombre (opcional)`,
     usage: '<ui-button variant="primary">Guardar</ui-button>',
     bundlerNote:
       'El paquete se distribuye como código fuente ESM: el proyecto que lo consume necesita un bundler (Vite) que resuelva `lit` y los CSS. La tipografía Geist es opcional: `npm install @fontsource-variable/geist`.',
@@ -59,7 +63,7 @@ import 'giselo-package-frontend/icons';               // iconos por nombre (opci
     lead: 'Ocho temas de color; todos cumplen el contraste WCAG 2.1 AA. Esta página usa `latte` (claro) por defecto; el del paquete, si no se indica otro, es `mocha` (oscuro).',
     pickerLabel: 'Tema de la página',
     changeTitle: 'Cambiar de tema',
-    js: `import { setTheme, getTheme, THEMES } from 'giselo-package-frontend';
+    js: `import { setTheme, getTheme, THEMES } from '@jesusuzcategui/giselo-package-frontend';
 
 setTheme('nord');          // aplica el tema, lo guarda en localStorage y avisa (ui-theme-change)
 getTheme();               // 'nord'
@@ -74,7 +78,7 @@ THEMES.map((theme) => theme.id); // los 8 ids`,
         title: 'Formularios y validación',
         text: 'Los campos (ui-input, ui-select, ui-checkbox, ui-switch, ui-radio-group) participan en el formulario como sus equivalentes nativos. validateForm muestra el mensaje junto a cada campo en vez del globo del navegador.',
         language: 'js',
-        code: `import { validateForm, clearErrorsOnInput } from 'giselo-package-frontend';
+        code: `import { validateForm, clearErrorsOnInput } from '@jesusuzcategui/giselo-package-frontend';
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -87,11 +91,11 @@ clearErrorsOnInput(form); // quita el error de un campo en cuanto se corrige`,
         title: 'Iconos',
         text: 'Los iconos son de Lucide y se importan uno a uno. Por nombre hay que registrarlos: el conjunto por defecto (41 iconos) o solo los que use la app.',
         language: 'js',
-        code: `import 'giselo-package-frontend/icons'; // conjunto por defecto
+        code: `import '@jesusuzcategui/giselo-package-frontend/icons'; // conjunto por defecto
 
 // o solo los que hacen falta
-import { registerIcons } from 'giselo-package-frontend';
-import { Search } from 'giselo-package-frontend/icons/lucide';
+import { registerIcons } from '@jesusuzcategui/giselo-package-frontend';
+import { Search } from '@jesusuzcategui/giselo-package-frontend/icons/lucide';
 
 registerIcons({ search: Search });`,
       },
@@ -99,7 +103,7 @@ registerIcons({ search: Search });`,
         title: 'Modales y notificaciones sin HTML',
         text: 'openModal, confirmModal y alertModal crean el modal al vuelo, devuelven una promesa con la respuesta y lo eliminan del DOM. notify lanza un toast y devuelve el elemento para controlarlo.',
         language: 'js',
-        code: `import { confirmModal, notify } from 'giselo-package-frontend';
+        code: `import { confirmModal, notify } from '@jesusuzcategui/giselo-package-frontend';
 
 if (await confirmModal({ title: 'Eliminar', message: '¿Seguro?', danger: true })) {
   const aviso = notify({ message: 'Eliminado', status: 'success' });
@@ -110,7 +114,7 @@ if (await confirmModal({ title: 'Eliminar', message: '¿Seguro?', danger: true }
         title: 'ApiService',
         text: 'Utilidad HTTP opcional (axios) con errores tipados. Por defecto llama a /api en el mismo origen; VITE_API_URL apunta a otro backend.',
         language: 'js',
-        code: `import { ApiService, ApiError } from 'giselo-package-frontend';
+        code: `import { ApiService, ApiError } from '@jesusuzcategui/giselo-package-frontend';
 
 const api = new ApiService({ baseURL: 'https://api.ejemplo.com' });
 
@@ -125,7 +129,7 @@ try {
         text: 'Una integración inyecta en todas las páginas los estilos base y el tema (con script: true, también el módulo del paquete), y los tipos generados dan atributos a las etiquetas ui-*. Como Astro solo escribe atributos, las propiedades con datos van en JSON (options, icon) y los eventos se escuchan desde un <script>.',
         language: 'js',
         code: `// astro.config.mjs
-import giseloPackageFrontend from 'giselo-package-frontend/astro';
+import giseloPackageFrontend from '@jesusuzcategui/giselo-package-frontend/astro';
 
 export default defineConfig({
   integrations: [giseloPackageFrontend({ theme: 'latte', icons: true })],
@@ -137,8 +141,8 @@ export default defineConfig({
         language: 'js',
         code: `// src/layouts/Base.astro
 <script>
-  import 'giselo-package-frontend/components/atoms/ui-button.js';
-  import 'giselo-package-frontend/components/organisms/ui-modal.js';
+  import '@jesusuzcategui/giselo-package-frontend/components/atoms/ui-button.js';
+  import '@jesusuzcategui/giselo-package-frontend/components/organisms/ui-modal.js';
 </script>`,
       },
       {

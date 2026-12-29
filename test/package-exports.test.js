@@ -36,10 +36,10 @@ const TAGS = [
 ];
 
 describe('package.json', () => {
-  it('is a private ESM package named giselo-package-frontend', () => {
-    expect(pkg.name).toBe('giselo-package-frontend');
-    expect(pkg.private).toBe(true);
+  it('is an ESM package named @jesusuzcategui/giselo-package-frontend, ready to be published', () => {
+    expect(pkg.name).toBe('@jesusuzcategui/giselo-package-frontend');
     expect(pkg.type).toBe('module');
+    expect(pkg.private).toBeUndefined(); // sin "private": npm publish ya no está bloqueado
   });
 
   it('declares its version, author, homepage and repository', () => {
@@ -111,7 +111,7 @@ describe('src/index.js', () => {
     }
   });
 
-  // El conjunto de iconos por defecto pesa: se carga a propósito con `import 'giselo-package-frontend/icons'`
+  // El conjunto de iconos por defecto pesa: se carga a propósito con `import '@jesusuzcategui/giselo-package-frontend/icons'`
   it('does not register the default icon set', () => {
     expect(api.iconNames()).toEqual([]);
   });

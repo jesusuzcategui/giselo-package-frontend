@@ -1,16 +1,16 @@
 // Punto de entrada del paquete: registra todos los componentes y expone la API pública.
 //
-//   import 'giselo-package-frontend';                    // registra los 24 componentes
-//   import { UiButton, notify, setTheme } from 'giselo-package-frontend';
-//   import 'giselo-package-frontend/components/atoms/ui-button.js'; // solo uno (más ligero)
+//   import '@jesusuzcategui/giselo-package-frontend';                    // registra los 24 componentes
+//   import { UiButton, notify, setTheme } from '@jesusuzcategui/giselo-package-frontend';
+//   import '@jesusuzcategui/giselo-package-frontend/components/atoms/ui-button.js'; // solo uno (más ligero)
 //
 // Los estilos base (tokens y temas) se importan aparte, porque son CSS:
-//   import 'giselo-package-frontend/styles/tokens.css';
-//   import 'giselo-package-frontend/styles/themes.css';
+//   import '@jesusuzcategui/giselo-package-frontend/styles/tokens.css';
+//   import '@jesusuzcategui/giselo-package-frontend/styles/themes.css';
 //
 // Los iconos por nombre tampoco se registran aquí (son ~46 iconos): se cargan a propósito con
-//   import 'giselo-package-frontend/icons';              // conjunto por defecto
-//   import { registerIcons } from 'giselo-package-frontend'; // o solo los que use la app
+//   import '@jesusuzcategui/giselo-package-frontend/icons';              // conjunto por defecto
+//   import { registerIcons } from '@jesusuzcategui/giselo-package-frontend'; // o solo los que use la app
 
 // Átomos
 export { UiButton } from './components/atoms/ui-button.js';
@@ -68,7 +68,7 @@ export { BREAKPOINTS, responsiveCss } from './styles/breakpoints.js';
 // Temas
 export { THEMES, DEFAULT_THEME, STORAGE_KEY, THEME_CHANGE_EVENT, isTheme, getTheme, setTheme, syncThemeColor } from './services/theme.js';
 
-// Iconos: registro por nombre (el conjunto por defecto vive en 'giselo-package-frontend/icons')
+// Iconos: registro por nombre (el conjunto por defecto vive en '@jesusuzcategui/giselo-package-frontend/icons')
 export { registerIcons, getIcon, iconNames } from './icons/registry.js';
 
 // Controllers

@@ -1,2 +1,2 @@
 /// <reference types="astro/client" />
-/// <reference types="giselo-package-frontend/astro/types" />
+/// <reference types="@jesusuzcategui/giselo-package-frontend/astro/types" />

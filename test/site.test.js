@@ -125,12 +125,13 @@ describe.each([
     }
   });
 
-  it('shows the installation command of the repository', async () => {
+  it('shows how to install it from GitHub Packages and from git', async () => {
     const app = await mount(lang);
+    const codes = [...app.querySelectorAll('ui-code-block')].map((block) => block.code);
 
-    expect([...app.querySelectorAll('ui-code-block')].map((block) => block.code)).toContain(
-      `npm install git+ssh://git@github.com/${REPO}.git#main`,
-    );
+    expect(codes).toContain('npm install @jesusuzcategui/giselo-package-frontend');
+    expect(codes.some((code) => code.includes('npm.pkg.github.com'))).toBe(true); // el .npmrc con el token
+    expect(codes.some((code) => code.includes(`npm install git+ssh://git@github.com/${REPO}.git#main`))).toBe(true);
   });
 
   it('links to the repository and credits UIKit as the inspiration', async () => {

@@ -1,0 +1,35 @@
+name: Publicar el paquete en GitHub Packages
+
+# Cada tag v* publica el paquete en el registro npm de GitHub (https://npm.pkg.github.com).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # El router de la app de ejemplo usa URLPattern: no existe en Node 22
+          node-version: 26
+          registry-url: https://npm.pkg.github.com
+          scope: '@jesusuzcategui'
+          cache: npm
+
+      - run: npm ci
+
+      # Si algo del paquete está roto, no se publica
+      - run: npm test
+
+      # publishConfig.registry apunta a GitHub Packages: nunca se publica en npmjs.org
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

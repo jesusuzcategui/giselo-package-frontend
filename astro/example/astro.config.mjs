@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import giseloPackageFrontend from 'giselo-package-frontend/astro';
+import giseloPackageFrontend from '@jesusuzcategui/giselo-package-frontend/astro';
 
 // La integración inyecta los estilos base (tokens y temas) y, con `theme`, el tema antes de pintar.
 // Con `script: false` no registra el paquete entero: cada página importa solo lo que usa

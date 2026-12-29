@@ -1,14 +1,15 @@
 ---
 name: giselo-package-frontend
-description: "How to build interfaces with the giselo-package-frontend package (Web Components with Lit): installation, imports, the API of the 24 ui-* components, themes, forms, icons, modals, notifications and code blocks. Use it when creating or changing UI with this package, when writing usage examples, or when answering questions about its components. Spanish version: SKILL.es.md."
+description: "How to build interfaces with the @jesusuzcategui/giselo-package-frontend package (Web Components with Lit): installation, imports, the API of the 24 ui-* components, themes, forms, icons, modals, notifications and code blocks. Use it when creating or changing UI with this package, when writing usage examples, or when answering questions about its components. Spanish version: SKILL.es.md."
 ---
 
 # giselo-package-frontend
 
 A package of Web Components built with Lit 3: 24 `ui-*` components (atoms, molecules, organisms and layout), 8 color
 themes that meet WCAG 2.1 AA, and form, icon, motion and HTTP utilities. It is installed from git or from a local
-folder; it is not published to npm. The repository is public and MIT licensed, so
-`npm install github:jesusuzcategui/giselo-package-frontend` works with no credentials.
+folder. It is published to GitHub Packages (scope `@jesusuzcategui`), so installing it needs a token with
+`read:packages`; the repository is public and MIT licensed, so `npm install github:jesusuzcategui/giselo-package-frontend`
+works with no credentials.
 
 Live catalog and documentation: <https://jesusuzcategui.github.io/giselo-package-frontend/>
 Repository: <https://github.com/jesusuzcategui/giselo-package-frontend>
@@ -37,15 +38,21 @@ Read only the part you need; do not load both files in full if the task is speci
 ## Installation
 
 ```bash
-npm install git+ssh://git@github.com/jesusuzcategui/giselo-package-frontend.git#main
+# .npmrc of the consuming project (token with read:packages):
+#   @jesusuzcategui:registry=https://npm.pkg.github.com
+#   //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+npm install @jesusuzcategui/giselo-package-frontend
 npm install lit @lit/context   # peers: a single Lit instance in the app
+
+# with no registry and no token (the repository is public):
+# npm install github:jesusuzcategui/giselo-package-frontend
 ```
 
 ```js
-import 'giselo-package-frontend';                     // registers the 24 components
-import 'giselo-package-frontend/styles/tokens.css';   // design tokens
-import 'giselo-package-frontend/styles/themes.css';   // the 8 themes
-import 'giselo-package-frontend/icons';               // icons by name (optional)
+import '@jesusuzcategui/giselo-package-frontend';                     // registers the 24 components
+import '@jesusuzcategui/giselo-package-frontend/styles/tokens.css';   // design tokens
+import '@jesusuzcategui/giselo-package-frontend/styles/themes.css';   // the 8 themes
+import '@jesusuzcategui/giselo-package-frontend/icons';               // icons by name (optional)
 ```
 
 ```html
@@ -66,8 +73,8 @@ The package ships as ESM source code: the app needs a bundler (Vite) that resolv
    with `="false"`: `bg-close`, `esc-close`, `close-button`, `closable`.
 5. **Properties, not attributes.** `.options` (`ui-select`), `.icon` (`ui-icon`) and `.code` (`ui-code-block`) are
    assigned as properties: `element.options = [...]`.
-6. **Icons.** `<ui-icon name="…">` only works if the icon is registered (`import 'giselo-package-frontend/icons'` or
-   `registerIcons`). Never import the whole `lucide` package: use `giselo-package-frontend/icons/lucide`.
+6. **Icons.** `<ui-icon name="…">` only works if the icon is registered (`import '@jesusuzcategui/giselo-package-frontend/icons'` or
+   `registerIcons`). Never import the whole `lucide` package: use `@jesusuzcategui/giselo-package-frontend/icons/lucide`.
 7. **Accessibility.** Fields carry a `label` (`hide-label` hides it visually); `error` marks the field as invalid; a
    button with only an icon needs `label`; a `ui-icon` with `label` is announced as an image and without it is
    decorative.
