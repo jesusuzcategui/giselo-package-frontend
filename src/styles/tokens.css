@@ -135,8 +135,21 @@
   --ui-control-height-lg: 55px;
   --ui-focus-ring: 2px solid var(--ui-primary-text);
 
-  /* Movimiento */
-  --ui-transition: 0.1s ease-in-out;
+  /* Movimiento: cortas y sutiles. Se apagan con data-motion="off" (en <html> o en cualquier contenedor)
+     o con la preferencia del sistema de reducir movimiento. */
+  --ui-motion-duration: 150ms;
+  --ui-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+  --ui-transition: var(--ui-motion-duration) var(--ui-motion-easing);
+}
+
+[data-motion='off'] {
+  --ui-motion-duration: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ui-motion-duration: 0ms;
+  }
 }
 
 /* Breakpoints (UIKit): s 640px · m 960px · l 1200px · xl 1600px */

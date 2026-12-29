@@ -47,6 +47,10 @@ export const controlStyles = css`
       background-color var(--ui-transition);
   }
 
+  .control:hover:not(:focus) {
+    border-color: var(--ui-border-strong);
+  }
+
   .control::placeholder {
     color: var(--ui-text-subtle);
   }

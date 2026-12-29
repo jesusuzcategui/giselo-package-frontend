@@ -27,6 +27,29 @@ describe('play / finished', () => {
     expect(element.animate).toHaveBeenCalledWith([], expect.objectContaining({ duration: 0 }));
   });
 
+  it('uses 0ms when <html> or an ancestor has data-motion="off"', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const animate = vi.fn();
+
+    document.documentElement.dataset.motion = 'off';
+    play({ animate }, []);
+    expect(animate).toHaveBeenLastCalledWith([], expect.objectContaining({ duration: 0 }));
+    delete document.documentElement.dataset.motion;
+
+    const wrapper = document.createElement('div');
+    wrapper.dataset.motion = 'off';
+    const child = document.createElement('span');
+    wrapper.append(child);
+    child.animate = animate;
+    play(child, []);
+    expect(animate).toHaveBeenLastCalledWith([], expect.objectContaining({ duration: 0 }));
+
+    const free = document.createElement('span');
+    free.animate = animate;
+    play(free, []);
+    expect(animate).toHaveBeenLastCalledWith([], expect.objectContaining({ duration: DURATION }));
+  });
+
   it('keeps 0ms with reduced motion even if a longer duration is requested', () => {
     const element = { animate: vi.fn() };
     vi.stubGlobal('matchMedia', () => ({ matches: true }));

@@ -7,8 +7,16 @@ export function prefersReducedMotion() {
   return globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 }
 
+// El movimiento se apaga con la preferencia del sistema o con data-motion="off" en <html> o en un ancestro
+// del elemento (dentro de su mismo árbol: closest no cruza el Shadow DOM, por eso se mira también <html>).
+export function motionDisabled(element) {
+  if (prefersReducedMotion()) return true;
+  if (globalThis.document?.documentElement?.dataset.motion === 'off') return true;
+  return Boolean(element?.closest?.('[data-motion="off"]'));
+}
+
 // Inicia una animación (Web Animations API) y la devuelve para poder esperarla o cancelarla.
-// Con "reducir movimiento" dura 0ms: se aplica el estado final sin movimiento (aunque se pida otra duración).
+// Con "reducir movimiento" o data-motion="off" dura 0ms: se aplica el estado final sin movimiento.
 // Sin soporte (p. ej. en los tests) devuelve null.
 export function play(element, keyframes, options = {}) {
   if (!element?.animate) return null;
@@ -17,7 +25,7 @@ export function play(element, keyframes, options = {}) {
     easing: EASING,
     fill: 'forwards',
     ...rest,
-    duration: prefersReducedMotion() ? 0 : duration,
+    duration: motionDisabled(element) ? 0 : duration,
   });
 }
 
