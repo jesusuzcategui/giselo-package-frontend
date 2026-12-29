@@ -19,7 +19,7 @@ with Lighthouse on the production build.
   theming helpers.
 - **8 color themes** (dark and light), all meeting **WCAG 2.1 AA** contrast, checked by automated tests.
 - **Lighthouse 100 / 100 / 100 / 100** (performance, accessibility, best practices, SEO) on every page, mobile and desktop.
-- **934 automated tests** with Vitest.
+- **961 automated tests** with Vitest.
 - **Flat design rules enforced by tests:** no rounded corners, and components only use design tokens.
 
 ---
@@ -107,6 +107,7 @@ Keep in mind:
 - The package ships as **ESM source code**: the consuming project needs a bundler (Vite) that resolves `lit` and the CSS files.
 - The system typeface is optional: install it in your project (`npm install @fontsource-variable/geist`) and import it.
 - The documentation app (`index.html`, `src/app-container.js`, `src/pages/`, `src/seo/`) is not part of the public API: it is the catalog used to develop the package.
+- There is an agent skill in `.agents/skills/giselo-package-frontend/` (installation, per-component API and guides), with the reference generated from the code (`npm run skill:reference`).
 
 ---
 
@@ -197,6 +198,7 @@ VITE_API_URL=https://api.example.com
 | `npm run site:dev` | Development server of the project page (`site/`) |
 | `npm run site:build` | Page build into `site/dist/` (what GitHub Pages publishes) |
 | `npm run site:preview` | Serves `site/dist/` |
+| `npm run skill:reference` | Regenerates the component reference of the agent skill (`.agents/skills/`) |
 
 ---
 
@@ -226,6 +228,8 @@ VITE_API_URL=https://api.example.com
 │   ├── styles/               tokens.css, themes.css, shared.js, breakpoints.js
 │   └── style.css             Global entry (font, tokens, themes, base)
 ├── site/                     Project page (GitHub Pages): presentation, catalog and documentation
+├── .agents/skills/           Agent skill: how to use the package (SKILL.md + generated references)
+├── scripts/                  generate-reference.mjs (skill reference)
 ├── vite-plugins/             inline-css.js, seo-pages.js
 ├── public/                   og-image.png, sample images
 ├── test/                     Mirrors src/ (plus design rules, SEO, build plugins, Vercel config)
@@ -439,7 +443,7 @@ const tasks = await api.get('/tasks', { signal });
 ## Testing
 
 ```bash
-npm run test:unit          # 934 tests, no network
+npm run test:unit          # 961 tests, no network
 ```
 
 | Area | Tests |
@@ -457,7 +461,8 @@ npm run test:unit          # 934 tests, no network
 | Test setup (the `ElementInternals` fake) | 4 |
 | Package (`exports`, registered components) | 40 |
 | Project page (`site/`: catalog, generated API, themes) | 59 |
-| **Total** | **934** |
+| Agent skill (frontmatter, documented components, up-to-date reference) | 27 |
+| **Total** | **961** |
 
 How the code is tested:
 

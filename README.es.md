@@ -20,7 +20,7 @@ y se audita con Lighthouse sobre el build de producción.
 - **8 temas de color** (oscuros y claros), todos cumplen el contraste **WCAG 2.1 AA**, comprobado con tests automáticos.
 - **Lighthouse 100 / 100 / 100 / 100** (rendimiento, accesibilidad, buenas prácticas y SEO) en todas las páginas, móvil
   y escritorio.
-- **934 tests automáticos** con Vitest.
+- **961 tests automáticos** con Vitest.
 - **Reglas del diseño flat garantizadas por tests:** sin bordes redondeados, y los componentes solo usan tokens de diseño.
 
 ---
@@ -108,6 +108,7 @@ A tener en cuenta:
 - El paquete se distribuye como **código fuente ESM**: el proyecto que lo consume necesita un bundler (Vite) que resuelva `lit` y los CSS.
 - La tipografía del sistema es opcional: instálala en tu proyecto (`npm install @fontsource-variable/geist`) e impórtala.
 - La app de documentación (`index.html`, `src/app-container.js`, `src/pages/`, `src/seo/`) no forma parte de la API pública: es el catálogo para desarrollar el paquete.
+- Hay una skill para agentes en `.agents/skills/giselo-package-frontend/` (instalación, API de cada componente y guías), con la referencia generada a partir del código (`npm run skill:reference`).
 
 ---
 
@@ -197,6 +198,7 @@ VITE_API_URL=https://api.ejemplo.com
 | `npm run site:dev` | Servidor de desarrollo de la página del proyecto (`site/`) |
 | `npm run site:build` | Build de la página en `site/dist/` (lo que publica GitHub Pages) |
 | `npm run site:preview` | Sirve `site/dist/` |
+| `npm run skill:reference` | Regenera la referencia de componentes de la skill de agentes (`.agents/skills/`) |
 
 ---
 
@@ -226,6 +228,8 @@ VITE_API_URL=https://api.ejemplo.com
 │   ├── styles/               tokens.css, themes.css, shared.js, breakpoints.js
 │   └── style.css             Entrada global (fuente, tokens, temas y base)
 ├── site/                     Página del proyecto (GitHub Pages): presentación, catálogo y documentación
+├── .agents/skills/           Skill para agentes: uso del paquete (SKILL.md + referencias generadas)
+├── scripts/                  generate-reference.mjs (referencia de la skill)
 ├── vite-plugins/             inline-css.js, seo-pages.js
 ├── public/                   og-image.png, imágenes de ejemplo
 ├── test/                     Refleja src/ (más reglas de diseño, SEO, plugins de build y config de Vercel)
@@ -444,7 +448,7 @@ const tareas = await api.get('/tareas', { signal });
 ## Tests
 
 ```bash
-npm run test:unit          # 934 tests, sin red
+npm run test:unit          # 961 tests, sin red
 ```
 
 | Área | Tests |
@@ -462,7 +466,8 @@ npm run test:unit          # 934 tests, sin red
 | Setup de tests (el fake de `ElementInternals`) | 4 |
 | Paquete (`exports`, componentes registrados) | 40 |
 | Página del proyecto (`site/`: catálogo, API generada, temas) | 59 |
-| **Total** | **934** |
+| Skill de agentes (frontmatter, componentes documentados, referencia al día) | 27 |
+| **Total** | **961** |
 
 Cómo se prueba el código:
 

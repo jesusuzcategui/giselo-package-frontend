@@ -8,9 +8,9 @@ const TYPES = new Map([
   [Object, 'object'],
 ]);
 
-function typeName(options) {
+function typeName(options, isProperty) {
   // Los booleanos "true salvo false" (converter propio) no llevan type
-  if (options.type === undefined) return options.converter ? 'boolean' : 'string';
+  if (options.type === undefined) return options.converter ? 'boolean' : isProperty ? 'any' : 'string';
   return TYPES.get(options.type) ?? 'string';
 }
 
@@ -42,19 +42,26 @@ export function apiRows(entry) {
     rows.push({
       name: attribute ?? `.${property}`,
       kind: attribute ? 'atributo' : 'propiedad',
-      type: typeName(options),
+      type: typeName(options, attribute === null),
       default: probe ? formatDefault(probe[property]) : '—',
       values: entry.values?.[attribute ?? property] ?? '',
     });
   }
 
   for (const extra of entry.attributes ?? []) {
+    const values = [extra.values, extra.description].filter(Boolean).join(' · ');
+    const existing = rows.find((row) => row.name === extra.name);
+    if (existing) {
+      // El catálogo amplía una fila que ya sale de la clase (p. ej. `.icon`)
+      existing.values = values || existing.values;
+      continue;
+    }
     rows.push({
       name: extra.name,
-      kind: extra.type === 'propiedad' ? 'propiedad' : extra.type === 'atributo HTML' ? 'atributo' : 'atributo',
+      kind: extra.type === 'propiedad' ? 'propiedad' : 'atributo',
       type: extra.type === 'propiedad' || extra.type === 'atributo HTML' ? '—' : extra.type,
       default: '—',
-      values: [extra.values, extra.description].filter(Boolean).join(' · '),
+      values,
     });
   }
 
