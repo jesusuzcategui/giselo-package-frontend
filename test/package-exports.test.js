@@ -36,10 +36,13 @@ const TAGS = [
 ];
 
 describe('package.json', () => {
-  it('is an ESM package named @jesusuzcategui/giselo-package-frontend, ready to be published', () => {
+  it('is an ESM package named @jesusuzcategui/giselo-package-frontend', () => {
     expect(pkg.name).toBe('@jesusuzcategui/giselo-package-frontend');
     expect(pkg.type).toBe('module');
-    expect(pkg.private).toBeUndefined(); // sin "private": npm publish ya no está bloqueado
+    // No se publica en ningún registro: "private" evita un npm publish accidental.
+    // Instalar desde git (npm install github:…) no se ve afectado.
+    expect(pkg.private).toBe(true);
+    expect(pkg.publishConfig).toBeUndefined();
   });
 
   it('declares its version, author, homepage and repository', () => {

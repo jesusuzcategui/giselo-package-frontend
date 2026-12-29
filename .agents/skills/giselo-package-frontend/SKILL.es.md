@@ -7,9 +7,8 @@ description: "Cómo construir interfaces con el paquete @jesusuzcategui/giselo-p
 
 Paquete de Web Components hechos con Lit 3: 24 componentes `ui-*` (átomos, moléculas, organismos y layout), 8 temas
 de color que cumplen WCAG 2.1 AA y utilidades de formularios, iconos, animación y HTTP. Se instala desde git o desde
-una carpeta local. Se publica en GitHub Packages (scope `@jesusuzcategui`), así que instalarlo pide un token con
-`read:packages`; el repositorio es público y con licencia MIT, así que `npm install github:jesusuzcategui/giselo-package-frontend`
-funciona sin credenciales.
+una carpeta local. No se publica en ningún registro: se instala desde git, sin token, porque el repositorio es público
+y con licencia MIT.
 
 Catálogo en vivo y documentación: <https://jesusuzcategui.github.io/giselo-package-frontend/>
 Repositorio: <https://github.com/jesusuzcategui/giselo-package-frontend>
@@ -38,14 +37,11 @@ Lee solo la parte que necesites; no cargues los dos archivos completos si la tar
 ## Instalación
 
 ```bash
-# .npmrc del proyecto que lo consume (token con read:packages):
-#   @jesusuzcategui:registry=https://npm.pkg.github.com
-#   //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-npm install @jesusuzcategui/giselo-package-frontend
-npm install lit @lit/context   # peer: una sola instancia de Lit en la app
+npm install github:jesusuzcategui/giselo-package-frontend   # repo público: sin credenciales
+npm install lit @lit/context                                # peer: una sola instancia de Lit en la app
 
-# sin registro ni token (el repositorio es público):
-# npm install github:jesusuzcategui/giselo-package-frontend
+# para fijar una versión (recomendable en producción y en CI):
+# npm install github:jesusuzcategui/giselo-package-frontend#v0.2.0
 ```
 
 ```js

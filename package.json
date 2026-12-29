@@ -1,6 +1,7 @@
 {
   "name": "@jesusuzcategui/giselo-package-frontend",
   "version": "0.2.0",
+  "private": true,
   "description": "Sistema de diseño de Web Components hecho con Lit: 24 componentes, 8 temas, utilidades y capa de Astro.",
   "keywords": [
     "web-components",
@@ -18,10 +19,6 @@
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/jesusuzcategui/giselo-package-frontend.git"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
   },
   "type": "module",
   "exports": {

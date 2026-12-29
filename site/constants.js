@@ -23,7 +23,6 @@ export const DEFAULT_THEME = 'latte';
 
 export const INSTALL = `npm install git+ssh://git@github.com/${REPO}.git#main`;
 export const INSTALL_LOCAL = 'npm install ../giselo-package-frontend';
-export const INSTALL_NPM = 'npm install @jesusuzcategui/giselo-package-frontend';
-export const NPMRC = '@jesusuzcategui:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}';
 export const INSTALL_PUBLIC = `npm install github:${REPO}`;
+export const INSTALL_PINNED = `${INSTALL_PUBLIC}#v0.2.0`;
 export const PEERS = 'npm install lit @lit/context';

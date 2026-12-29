@@ -125,13 +125,15 @@ describe.each([
     }
   });
 
-  it('shows how to install it from GitHub Packages and from git', async () => {
+  // Sin registro ni token: se instala desde git, con el tag para fijar la versión
+  it('shows how to install it from git, with no registry and no token', async () => {
     const app = await mount(lang);
     const codes = [...app.querySelectorAll('ui-code-block')].map((block) => block.code);
 
-    expect(codes).toContain('npm install @jesusuzcategui/giselo-package-frontend');
-    expect(codes.some((code) => code.includes('npm.pkg.github.com'))).toBe(true); // el .npmrc con el token
+    expect(codes).toContain(`npm install github:${REPO}`);
+    expect(codes.some((code) => code.includes(`npm install github:${REPO}#v`))).toBe(true);
     expect(codes.some((code) => code.includes(`npm install git+ssh://git@github.com/${REPO}.git#main`))).toBe(true);
+    expect(codes.some((code) => code.includes('npm.pkg.github.com'))).toBe(false);
   });
 
   it('links to the repository and credits UIKit as the inspiration', async () => {

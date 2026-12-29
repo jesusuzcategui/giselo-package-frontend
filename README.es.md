@@ -49,9 +49,8 @@ y se audita con Lighthouse sobre el build de producción.
 
 ## Instalar como paquete
 
-Este repositorio es un **paquete de desarrollo** que se publica en **GitHub Packages** (el registro npm de GitHub):
-se instala con `npm install` desde el registro o, sin registro, desde git o desde una carpeta local. Es público y de
-código abierto (licencia MIT).
+Este repositorio es un **paquete de desarrollo** que se instala **desde git**, sin registro ni token: es público y de
+código abierto (licencia MIT). No se publica en ningún registro de paquetes (`"private": true`).
 
 - Repositorio: <https://github.com/jesusuzcategui/giselo-package-frontend> · Licencia: [MIT](LICENSE)
 - Página del proyecto (GitHub Pages): <https://jesusuzcategui.github.io/giselo-package-frontend/> — en inglés por defecto y en español en <https://jesusuzcategui.github.io/giselo-package-frontend/es.html>
@@ -61,28 +60,21 @@ con Lit, no una copia ni un fork.
 
 ### Instalación
 
-Desde GitHub Packages (hace falta un token con `read:packages` en el `.npmrc`, también en paquetes públicos):
-
 ```bash
-# .npmrc del proyecto que lo consume
-@jesusuzcategui:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-
-npm install @jesusuzcategui/giselo-package-frontend
-```
-
-Sin registro ni token (el repositorio es público):
-
-```bash
-# Por HTTPS
+# Recomendada: por HTTPS, sin credenciales (el repositorio es público)
 npm install github:jesusuzcategui/giselo-package-frontend
 
-# O por SSH, fijando rama, etiqueta o commit
+# Para fijar una versión (recomendable en producción y en CI): añade el tag
+npm install github:jesusuzcategui/giselo-package-frontend#v0.2.0
+
+# O por SSH
 npm install git+ssh://git@github.com/jesusuzcategui/giselo-package-frontend.git#main
 
 # O desde una carpeta local (npm crea un enlace simbólico: los cambios se ven al instante)
 npm install ../giselo-package-frontend
 ```
+
+Sin sufijo, npm instala lo que haya en `main`; con `#v0.2.0` (o un commit) la instalación es siempre la misma.
 
 `lit` y `@lit/context` son dependencias *peer*: se instalan en el proyecto que consume el paquete, para que haya una
 sola instancia de Lit en la app.

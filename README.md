@@ -48,9 +48,8 @@ with Lighthouse on the production build.
 
 ## Install as a package
 
-This repository is a **development package** published to **GitHub Packages** (GitHub's npm registry): it is
-installed with `npm install` from the registry or, with no registry, from git or from a local folder. It is public and
-open source (MIT license).
+This repository is a **development package** installed **from git**, with no registry and no token: it is public and
+open source (MIT license). It is not published to any package registry (`"private": true`).
 
 - Repository: <https://github.com/jesusuzcategui/giselo-package-frontend> · License: [MIT](LICENSE)
 - Project page (GitHub Pages): <https://jesusuzcategui.github.io/giselo-package-frontend/> — in English by default and in Spanish at <https://jesusuzcategui.github.io/giselo-package-frontend/es.html>
@@ -60,28 +59,21 @@ with Lit, not a copy or a fork.
 
 ### Installation
 
-From GitHub Packages (a token with `read:packages` is needed in the `.npmrc`, even for public packages):
-
 ```bash
-# .npmrc of the consuming project
-@jesusuzcategui:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-
-npm install @jesusuzcategui/giselo-package-frontend
-```
-
-With no registry and no token (the repository is public):
-
-```bash
-# Over HTTPS
+# Recommended: over HTTPS, with no credentials (the repository is public)
 npm install github:jesusuzcategui/giselo-package-frontend
 
-# Or over SSH, pinning a branch, tag or commit
+# To pin a version (recommended in production and CI): add the tag
+npm install github:jesusuzcategui/giselo-package-frontend#v0.2.0
+
+# Or over SSH
 npm install git+ssh://git@github.com/jesusuzcategui/giselo-package-frontend.git#main
 
 # Or from a local folder (npm creates a symlink: changes show up immediately)
 npm install ../giselo-package-frontend
 ```
+
+With no suffix, npm installs whatever is on `main`; with `#v0.2.0` (or a commit) the install is always the same.
 
 `lit` and `@lit/context` are *peer* dependencies: they are installed in the project that consumes the package, so the
 app has a single Lit instance.

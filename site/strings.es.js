@@ -20,24 +20,21 @@ export const STRINGS = {
     badges: (count) => ['Lit 3', `${count} componentes`, '8 temas', 'WCAG 2.1 AA', 'Sin framework'],
     cta: 'Ver componentes',
     repo: 'Repositorio',
-    repoNoteBefore: 'Vive en GitHub Packages: necesita un token con read:packages. Sin token, instálalo desde git con',
-    repoNoteAfter: '.',
+    repoNote: 'Sin registro ni token: el repositorio es público. Para fijar una versión, añade el tag (#v0.2.0).',
     creditLead: 'Inspirado en',
     creditTail: '(getuikit.com): los componentes son una implementación propia en Web Components, no una copia.',
   },
   install: {
     title: 'Instalación',
-    lead: 'Desde GitHub Packages (con token), desde git o desde una carpeta local.',
-    step1: '1. Configurar el registro y el token',
-    registryNote:
-      'GitHub Packages pide un token con `read:packages` en el `.npmrc` del proyecto, también para paquetes públicos.',
-    step2: '2. Instalar el paquete',
-    alternativesComment: '# sin registro ni token (el repositorio es público): por HTTPS o por SSH',
+    lead: 'Desde git, sin registro ni token: el repositorio es público.',
+    step1: '1. Instalar el paquete',
+    pinComment: '# para fijar una versión (recomendable en producción y en CI), añade el tag',
+    sshComment: '# o por SSH',
     localComment: '# desde una carpeta local (enlace simbólico: los cambios se ven al instante)',
-    step3: '3. Instalar Lit',
+    step2: '2. Instalar Lit',
     peersNote:
       '`lit` y `@lit/context` son dependencias peer: se instalan en el proyecto que consume el paquete, para que haya una sola instancia de Lit en la app.',
-    step4: '4. Importar y usar',
+    step3: '3. Importar y usar',
     imports: (count) => `import '@jesusuzcategui/giselo-package-frontend';                     // registra los ${count} componentes
 import '@jesusuzcategui/giselo-package-frontend/styles/tokens.css';   // tokens de diseño
 import '@jesusuzcategui/giselo-package-frontend/styles/themes.css';   // los 8 temas

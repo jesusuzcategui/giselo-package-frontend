@@ -20,23 +20,21 @@ export const STRINGS = {
     badges: (count) => ['Lit 3', `${count} components`, '8 themes', 'WCAG 2.1 AA', 'No framework'],
     cta: 'Browse components',
     repo: 'Repository',
-    repoNoteBefore: 'It lives on GitHub Packages: it needs a token with read:packages. With no token, install it from git with',
-    repoNoteAfter: '.',
+    repoNote: 'No registry and no token: the repository is public. To pin a version, add the tag (#v0.2.0).',
     creditLead: 'Inspired by',
     creditTail: '(getuikit.com): the components are an original implementation in Web Components, not a copy.',
   },
   install: {
     title: 'Installation',
-    lead: 'From GitHub Packages (with a token), from git or from a local folder.',
-    step1: '1. Set the registry and the token',
-    registryNote: 'GitHub Packages needs a token with `read:packages` in the project `.npmrc`, even for public packages.',
-    step2: '2. Install the package',
-    alternativesComment: '# with no registry and no token (the repository is public): over HTTPS or SSH',
+    lead: 'From git, with no registry and no token: the repository is public.',
+    step1: '1. Install the package',
+    pinComment: '# to pin a version (recommended in production and CI), add the tag',
+    sshComment: '# or over SSH',
     localComment: '# from a local folder (symlink: changes show up immediately)',
-    step3: '3. Install Lit',
+    step2: '2. Install Lit',
     peersNote:
       '`lit` and `@lit/context` are peer dependencies: they are installed in the project that consumes the package, so the app has a single Lit instance.',
-    step4: '4. Import and use',
+    step3: '3. Import and use',
     imports: (count) => `import '@jesusuzcategui/giselo-package-frontend';                     // registers the ${count} components
 import '@jesusuzcategui/giselo-package-frontend/styles/tokens.css';   // design tokens
 import '@jesusuzcategui/giselo-package-frontend/styles/themes.css';   // the 8 themes

@@ -7,9 +7,8 @@ description: "How to build interfaces with the @jesusuzcategui/giselo-package-fr
 
 A package of Web Components built with Lit 3: 24 `ui-*` components (atoms, molecules, organisms and layout), 8 color
 themes that meet WCAG 2.1 AA, and form, icon, motion and HTTP utilities. It is installed from git or from a local
-folder. It is published to GitHub Packages (scope `@jesusuzcategui`), so installing it needs a token with
-`read:packages`; the repository is public and MIT licensed, so `npm install github:jesusuzcategui/giselo-package-frontend`
-works with no credentials.
+folder. It is not published to any registry: it is installed from git, with no token, because the repository is public
+and MIT licensed.
 
 Live catalog and documentation: <https://jesusuzcategui.github.io/giselo-package-frontend/>
 Repository: <https://github.com/jesusuzcategui/giselo-package-frontend>
@@ -38,14 +37,11 @@ Read only the part you need; do not load both files in full if the task is speci
 ## Installation
 
 ```bash
-# .npmrc of the consuming project (token with read:packages):
-#   @jesusuzcategui:registry=https://npm.pkg.github.com
-#   //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-npm install @jesusuzcategui/giselo-package-frontend
-npm install lit @lit/context   # peers: a single Lit instance in the app
+npm install github:jesusuzcategui/giselo-package-frontend   # public repo: no credentials
+npm install lit @lit/context                                # peers: a single Lit instance in the app
 
-# with no registry and no token (the repository is public):
-# npm install github:jesusuzcategui/giselo-package-frontend
+# to pin a version (recommended in production and CI):
+# npm install github:jesusuzcategui/giselo-package-frontend#v0.2.0
 ```
 
 ```js
