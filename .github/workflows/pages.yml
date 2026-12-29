@@ -30,7 +30,8 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # El router de la app de ejemplo usa URLPattern: no existe en Node 22
+          node-version: 26
           cache: npm
 
       - run: npm ci

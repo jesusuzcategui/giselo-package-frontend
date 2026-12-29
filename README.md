@@ -156,7 +156,7 @@ npm run preview          # http://localhost:4173
 
 ### Requirements
 
-- **Node.js 22 or newer** (developed with Node 26) and npm.
+- **Node.js 24 or newer** (developed with Node 26) and npm. The example app's router uses `URLPattern`, which Node 22 does not have.
 
 ### Install and run
 
