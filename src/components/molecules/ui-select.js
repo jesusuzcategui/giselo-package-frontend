@@ -107,6 +107,15 @@ export class UiSelect extends LitElement {
         border-radius: var(--ui-radius);
         background-color: var(--ui-surface);
         list-style: none;
+        animation: ui-select-open var(--ui-motion-duration, 0ms) var(--ui-motion-easing, ease-out);
+        transform-origin: top;
+      }
+
+      @keyframes ui-select-open {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
       }
 
       .option,

@@ -57,11 +57,17 @@ export class UiButton extends LitElement {
         transition:
           background-color var(--ui-transition),
           border-color var(--ui-transition),
-          color var(--ui-transition);
+          color var(--ui-transition),
+          transform var(--ui-transition);
       }
 
       .button:hover {
         border-color: var(--ui-border-strong);
+      }
+
+      /* Al presionar baja 1px: confirma el clic sin mover el diseño */
+      .button:active:not(:disabled) {
+        transform: translateY(1px);
       }
 
       .button:focus-visible {
