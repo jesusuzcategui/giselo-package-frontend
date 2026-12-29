@@ -30,6 +30,26 @@ describe('iconMarkup', () => {
   it('tolerates a node without attributes', () => {
     expect(iconMarkup([['path']])).toBe('<path></path>');
   });
+
+  it('drops tags that are not SVG shapes', () => {
+    expect(iconMarkup([['script', {}], ['image', { href: 'x' }], ['foreignObject', {}], ['path', { d: 'M0 0' }]])).toBe(
+      '<path d="M0 0"></path>',
+    );
+  });
+
+  it('drops event handlers and links', () => {
+    expect(iconMarkup([['circle', { cx: '12', onload: 'alert(1)', href: 'javascript:alert(1)', 'xlink:href': '#x' }]])).toBe(
+      '<circle cx="12"></circle>',
+    );
+  });
+
+  it('keeps every shape used by the registered icons', async () => {
+    const icons = await import('../../../src/icons/lucide.js');
+    for (const icon of Object.values(icons)) {
+      if (!Array.isArray(icon)) continue;
+      expect(iconMarkup(icon).match(/<[a-z]+[ >]/g)).toHaveLength(icon.length);
+    }
+  });
 });
 
 describe('icon registry', () => {
