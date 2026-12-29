@@ -62,7 +62,7 @@ for (const key of GLOBALS) {
 }
 
 await import('../test/setup/element-internals.js'); // happy-dom no trae ElementInternals
-const { CATALOG } = await import('../site/catalog.js');
+const { CATALOG } = await import('../site/catalog.es.js'); // la skill se documenta en español
 const { apiRows } = await import('../site/api.js');
 await import('../src/index.js');
 

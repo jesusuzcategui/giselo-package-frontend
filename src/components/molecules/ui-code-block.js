@@ -8,6 +8,7 @@
 //
 // language:    etiqueta de la cabecera (html, js, bash…). Opcional.
 // copy-label / copied-label: textos del botón. Por defecto: "Copiar" / "Copiado".
+// code-label:  nombre accesible del bloque de código. Por defecto: "Código".
 // Evento ui-copy (detail.code): se emite tras copiar; el botón pasa a "Copiado" 2 s.
 import { LitElement, html, css, nothing } from 'lit';
 import { baseStyles } from '../../styles/shared.js';
@@ -23,6 +24,7 @@ export class UiCodeBlock extends LitElement {
     language: { reflect: true },
     copyLabel: { attribute: 'copy-label' },
     copiedLabel: { attribute: 'copied-label' },
+    codeLabel: { attribute: 'code-label' },
     _copied: { state: true },
   };
 
@@ -99,6 +101,7 @@ export class UiCodeBlock extends LitElement {
     this.language = '';
     this.copyLabel = 'Copiar';
     this.copiedLabel = 'Copiado';
+    this.codeLabel = 'Código';
     this._copied = false;
   }
 
@@ -166,7 +169,7 @@ export class UiCodeBlock extends LitElement {
           </ui-button>
           <span class="visually-hidden" role="status" aria-live="polite">${this._copied ? this.copiedLabel : nothing}</span>
         </div>
-        <pre part="code" tabindex="0" aria-label=${this.language ? `Código ${this.language}` : 'Código'}><code>${this.#text}</code></pre>
+        <pre part="code" tabindex="0" aria-label=${this.language ? `${this.codeLabel} ${this.language}` : this.codeLabel}><code>${this.#text}</code></pre>
       </div>
     `;
   }

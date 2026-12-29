@@ -15,6 +15,13 @@ export default defineConfig({
   build: {
     outDir: join(here, 'dist'),
     emptyOutDir: true,
+    rollupOptions: {
+      // Dos páginas: inglés (por defecto, /) y español (/es.html)
+      input: {
+        index: join(here, 'index.html'),
+        es: join(here, 'es.html'),
+      },
+    },
   },
   server: {
     // la página importa archivos de ../src, fuera de su root

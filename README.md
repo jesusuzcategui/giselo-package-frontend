@@ -19,7 +19,7 @@ with Lighthouse on the production build.
   theming helpers.
 - **8 color themes** (dark and light), all meeting **WCAG 2.1 AA** contrast, checked by automated tests.
 - **Lighthouse 100 / 100 / 100 / 100** (performance, accessibility, best practices, SEO) on every page, mobile and desktop.
-- **961 automated tests** with Vitest.
+- **1028 automated tests** with Vitest.
 - **Flat design rules enforced by tests:** no rounded corners, and components only use design tokens.
 
 ---
@@ -51,7 +51,7 @@ This repository is a **private development package**: it is installed from a loc
 exposes the components so they can be used in other projects. It is not published to npm (`"private": true`).
 
 - Repository: <https://github.com/jesusuzcategui/giselo-package-frontend>
-- Project page (GitHub Pages): <https://jesusuzcategui.github.io/giselo-package-frontend/>
+- Project page (GitHub Pages): <https://jesusuzcategui.github.io/giselo-package-frontend/> — in English by default and in Spanish at <https://jesusuzcategui.github.io/giselo-package-frontend/es.html>
 
 The components are inspired by [UIKit 3](https://getuikit.com); they are an original implementation in Web Components
 with Lit, not a copy or a fork.
@@ -279,7 +279,7 @@ VITE_API_URL=https://api.example.com
 | `ui-radio-group` | Group of radios (form-associated) | `name`, `value`, `label`, `inline`, `required` |
 | `ui-navbar-item` | Navbar link, action or dropdown | `href`, `active`, children with `slot="dropdown"` |
 | `ui-skeleton-group` | Ready-made skeletons, announced once | `preset`: card, form, media, list · `count` · `label` |
-| `ui-code-block` | Code block with a copy button (documentation) | `.code`, `language`, `copy-label`, `copied-label` · `ui-copy` event |
+| `ui-code-block` | Code block with a copy button (documentation) | `.code`, `language`, `copy-label`, `copied-label`, `code-label` · `ui-copy` event |
 
 **Organisms**
 
@@ -443,7 +443,7 @@ const tasks = await api.get('/tasks', { signal });
 ## Testing
 
 ```bash
-npm run test:unit          # 961 tests, no network
+npm run test:unit          # 1028 tests, no network
 ```
 
 | Area | Tests |
@@ -451,7 +451,7 @@ npm run test:unit          # 961 tests, no network
 | Design rules and accessibility (radius, tokens, contrast in 8 themes, icon imports) | 283 |
 | Atoms | 135 |
 | Organisms | 115 |
-| Molecules | 81 |
+| Molecules | 82 |
 | Fields and form validation | 56 |
 | SEO, build plugins and Vercel config | 55 |
 | Controllers (drag, scroll stops, motion) | 41 |
@@ -460,9 +460,9 @@ npm run test:unit          # 961 tests, no network
 | Layout | 13 |
 | Test setup (the `ElementInternals` fake) | 4 |
 | Package (`exports`, registered components) | 40 |
-| Project page (`site/`: catalog, generated API, themes) | 59 |
+| Project page (`site/`: two-language catalog, generated API, themes) | 125 |
 | Agent skill (frontmatter, documented components, up-to-date reference) | 27 |
-| **Total** | **961** |
+| **Total** | **1028** |
 
 How the code is tested:
 

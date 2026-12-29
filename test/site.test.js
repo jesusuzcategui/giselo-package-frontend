@@ -1,28 +1,33 @@
-// La página de documentación (site/) debe reflejar el paquete: cada componente del catálogo existe,
-// se pinta con su ejemplo, su código y su API, y la página presenta el repositorio y la inspiración.
-import { describe, it, expect, beforeAll, afterEach } from 'vitest';
-import { readFileSync } from 'node:fs';
+// La página de documentación (site/) debe reflejar el paquete en los dos idiomas: inglés por defecto y español.
+import { describe, it, expect, afterEach } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import '../src/index.js';
 import '../site/site-app.js';
-import { CATALOG, COMPONENT_COUNT, INSPIRATION_URL, REPO, REPO_URL } from '../site/catalog.js';
+import { CATALOG as CATALOG_EN } from '../site/catalog.en.js';
+import { CATALOG as CATALOG_ES } from '../site/catalog.es.js';
+import { INSPIRATION_URL, REPO, REPO_URL } from '../site/constants.js';
 import { apiRows } from '../site/api.js';
 
 const ROOT = join(import.meta.dirname, '..');
-const entries = CATALOG.flatMap((group) => group.components);
+const CATALOGS = { en: CATALOG_EN, es: CATALOG_ES };
+const tagsOf = (catalog) => catalog.flatMap((group) => group.components.map((entry) => entry.tag));
+const entriesOf = (catalog) => catalog.flatMap((group) => group.components);
 
-async function mount() {
+async function mount(lang) {
+  document.documentElement.lang = lang;
   document.body.innerHTML = '<site-app></site-app>';
   const app = document.querySelector('site-app');
   await app.updateComplete;
   return app;
 }
 
-describe('site/catalog.js', () => {
+describe.each(['en', 'es'])('site/catalog.%s.js', (lang) => {
+  const entries = entriesOf(CATALOGS[lang]);
+
   it('lists the 24 components of the package, by group', () => {
-    expect(COMPONENT_COUNT).toBe(24);
-    expect(entries).toHaveLength(COMPONENT_COUNT);
-    expect(CATALOG.map((group) => group.id)).toEqual(['atomos', 'moleculas', 'organismos', 'layout']);
+    expect(entries).toHaveLength(24);
+    expect(CATALOGS[lang]).toHaveLength(4);
   });
 
   it.each(entries.map((entry) => [entry.tag]))('%s is a registered component', (tag) => {
@@ -34,6 +39,30 @@ describe('site/catalog.js', () => {
 
     expect(entry.description.length).toBeGreaterThan(20);
     expect(entry.codes ?? [{ code: entry.code }]).toSatisfy((codes) => codes.every((block) => block.code));
+  });
+});
+
+describe('the two catalogs', () => {
+  it('document the same components, in the same order', () => {
+    expect(tagsOf(CATALOGS.en)).toEqual(tagsOf(CATALOGS.es));
+  });
+
+  it('declare the same attributes, slots, events and methods', () => {
+    for (const [index, entry] of entriesOf(CATALOGS.en).entries()) {
+      const other = entriesOf(CATALOGS.es)[index];
+
+      expect(Object.keys(entry.values ?? {}), entry.tag).toEqual(Object.keys(other.values ?? {}));
+      expect((entry.attributes ?? []).map((a) => a.name), entry.tag).toEqual((other.attributes ?? []).map((a) => a.name));
+      for (const key of ['slots', 'events', 'methods', 'notes']) {
+        expect((entry[key] ?? []).length, `${entry.tag} ${key}`).toBe((other[key] ?? []).length);
+      }
+    }
+  });
+
+  // Los ids de sección son anclas: en inglés, en inglés
+  it('use section ids in the language of the page', () => {
+    expect(CATALOGS.en.map((group) => group.id)).toEqual(['atoms', 'molecules', 'organisms', 'layout']);
+    expect(CATALOGS.es.map((group) => group.id)).toEqual(['atomos', 'moleculas', 'organismos', 'layout']);
   });
 });
 
@@ -53,6 +82,16 @@ describe('site/api.js', () => {
     expect(rows.find((row) => row.name === '.options')).toMatchObject({ kind: 'propiedad' });
   });
 
+  it('merges the catalog data into the row that already comes from the class', () => {
+    const rows = apiRows({
+      tag: 'ui-icon',
+      attributes: [{ name: '.icon', type: 'propiedad', values: 'an icon imported from Lucide', description: 'Alternative to name' }],
+    });
+
+    expect(rows.filter((row) => row.name === '.icon')).toHaveLength(1);
+    expect(rows.find((row) => row.name === '.icon')).toMatchObject({ kind: 'propiedad', values: 'an icon imported from Lucide · Alternative to name' });
+  });
+
   it('adds the attributes that only exist in CSS', () => {
     const rows = apiRows({ tag: 'ui-grid', attributes: [{ name: 'columns', type: 'number', values: '1–6' }] });
 
@@ -64,21 +103,19 @@ describe('site/api.js', () => {
   });
 });
 
-describe('<site-app>', () => {
-  let app;
-
-  beforeAll(async () => {
-    app = await mount();
-  });
-
+describe.each([
+  { lang: 'en', cta: 'Browse components', credit: /not a copy or a fork of UIKit/, copy: 'Copy', other: './es.html' },
+  { lang: 'es', cta: 'Ver componentes', credit: /no es una copia ni un fork de UIKit/, copy: 'Copiar', other: './' },
+])('<site-app lang="$lang">', ({ lang, cta, credit, copy, other }) => {
   afterEach(() => {
     document.body.innerHTML = '';
   });
 
-  it('renders one article per component, with its example and its code', () => {
+  it('renders one article per component, with its example and its code', async () => {
+    const app = await mount(lang);
     const articles = app.querySelectorAll('article.component');
 
-    expect(articles).toHaveLength(COMPONENT_COUNT);
+    expect(articles).toHaveLength(24);
     for (const article of articles) {
       expect(article.querySelector('.example'), article.id).not.toBeNull();
       expect(article.querySelector('ui-code-block'), article.id).not.toBeNull();
@@ -86,21 +123,25 @@ describe('<site-app>', () => {
     }
   });
 
-  it('shows the installation command of the repository', () => {
-    const install = [...app.querySelectorAll('ui-code-block')].map((block) => block.code);
+  it('shows the installation command of the repository', async () => {
+    const app = await mount(lang);
 
-    expect(install).toContain(`npm install git+ssh://git@github.com/${REPO}.git#main`);
+    expect([...app.querySelectorAll('ui-code-block')].map((block) => block.code)).toContain(
+      `npm install git+ssh://git@github.com/${REPO}.git#main`,
+    );
   });
 
-  it('links to the repository and credits UIKit as the inspiration', () => {
+  it('links to the repository and credits UIKit as the inspiration', async () => {
+    const app = await mount(lang);
     const links = [...app.querySelectorAll('a')].map((link) => link.href);
 
     expect(links).toContain(REPO_URL);
     expect(links).toContain(INSPIRATION_URL);
-    expect(app.textContent).toMatch(/Implementación propia de Web Components con Lit; no es una copia ni un fork de UIKit/);
+    expect(app.textContent).toMatch(credit);
   });
 
-  it('offers the 8 themes in a selector', () => {
+  it('offers the 8 themes in a selector', async () => {
+    const app = await mount(lang);
     const select = app.querySelector('.theme-picker ui-select');
 
     expect(select.options.map((option) => option.value)).toEqual([
@@ -114,16 +155,52 @@ describe('<site-app>', () => {
       'green-clear',
     ]);
   });
-});
 
-describe('site/index.html', () => {
-  const html = readFileSync(join(ROOT, 'site', 'index.html'), 'utf8');
+  it('writes the interface in its language, including the copy buttons', async () => {
+    const app = await mount(lang);
 
-  it('starts in the light theme', () => {
-    expect(html).toMatch(/const fallback = 'latte';/);
+    expect(app.querySelector('.actions ui-button').textContent.trim()).toBe(cta);
+    expect(app.querySelector('ui-code-block').copyLabel).toBe(copy);
   });
 
-  it('applies the theme before painting', () => {
+  it('links to the page in the other language', async () => {
+    const app = await mount(lang);
+    const switcher = app.querySelector('a[hreflang]');
+
+    expect(switcher.getAttribute('href')).toBe(other);
+    expect(switcher.getAttribute('hreflang')).toBe(lang === 'en' ? 'es' : 'en');
+  });
+});
+
+describe('site/*.html', () => {
+  const pages = { en: 'index.html', es: 'es.html' };
+
+  it.each(Object.entries(pages))('%s is the page in that language', (lang, file) => {
+    const html = readFileSync(join(ROOT, 'site', file), 'utf8');
+
+    expect(html).toContain(`<html lang="${lang}">`);
+    expect(html).toContain('<site-app></site-app>');
+  });
+
+  it.each(Object.values(pages))('%s starts in the light theme, applied before painting', (file) => {
+    const html = readFileSync(join(ROOT, 'site', file), 'utf8');
+
+    expect(html).toMatch(/const fallback = 'latte';/);
     expect(html).toMatch(/document\.documentElement\.dataset\.theme = themes\.includes\(theme\) \? theme : fallback;/);
+  });
+
+  it.each(Object.values(pages))('%s links both languages', (file) => {
+    const html = readFileSync(join(ROOT, 'site', file), 'utf8');
+
+    expect(html).toContain('<link rel="alternate" hreflang="en" href="https://jesusuzcategui.github.io/giselo-package-frontend/" />');
+    expect(html).toContain('<link rel="alternate" hreflang="es" href="https://jesusuzcategui.github.io/giselo-package-frontend/es.html" />');
+  });
+
+  it('has both pages as entries of the build', () => {
+    const config = readFileSync(join(ROOT, 'site', 'vite.config.js'), 'utf8');
+
+    expect(existsSync(join(ROOT, 'site', 'es.html'))).toBe(true);
+    expect(config).toContain("index: join(here, 'index.html')");
+    expect(config).toContain("es: join(here, 'es.html')");
   });
 });

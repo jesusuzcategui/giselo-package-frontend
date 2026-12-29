@@ -81,6 +81,10 @@ code {
   color: var(--ui-text);
 }
 
+.nav-link + .nav-link {
+  margin-left: var(--ui-space-md);
+}
+
 .menu {
   display: grid;
   gap: var(--ui-space-sm);
@@ -263,6 +267,13 @@ code {
 .meta ul {
   display: grid;
   gap: var(--ui-space-xs);
+}
+
+.notes-title {
+  margin: 0;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-size-sm);
+  text-transform: uppercase;
 }
 
 .notes {

@@ -20,7 +20,7 @@ y se audita con Lighthouse sobre el build de producción.
 - **8 temas de color** (oscuros y claros), todos cumplen el contraste **WCAG 2.1 AA**, comprobado con tests automáticos.
 - **Lighthouse 100 / 100 / 100 / 100** (rendimiento, accesibilidad, buenas prácticas y SEO) en todas las páginas, móvil
   y escritorio.
-- **961 tests automáticos** con Vitest.
+- **1028 tests automáticos** con Vitest.
 - **Reglas del diseño flat garantizadas por tests:** sin bordes redondeados, y los componentes solo usan tokens de diseño.
 
 ---
@@ -52,7 +52,7 @@ Este repositorio es un **paquete de desarrollo privado**: se instala desde una c
 expone los componentes para usarlos en otros proyectos. No se publica en npm (`"private": true`).
 
 - Repositorio: <https://github.com/jesusuzcategui/giselo-package-frontend>
-- Página del proyecto (GitHub Pages): <https://jesusuzcategui.github.io/giselo-package-frontend/>
+- Página del proyecto (GitHub Pages): <https://jesusuzcategui.github.io/giselo-package-frontend/> — en inglés por defecto y en español en <https://jesusuzcategui.github.io/giselo-package-frontend/es.html>
 
 Los componentes están inspirados en [UIKit 3](https://getuikit.com); son una implementación propia en Web Components
 con Lit, no una copia ni un fork.
@@ -279,7 +279,7 @@ VITE_API_URL=https://api.ejemplo.com
 | `ui-radio-group` | Grupo de radios (asociado a formularios) | `name`, `value`, `label`, `inline`, `required` |
 | `ui-navbar-item` | Enlace, acción o desplegable de la navbar | `href`, `active`, hijos con `slot="dropdown"` |
 | `ui-skeleton-group` | Skeletons compuestos, anunciados una sola vez | `preset`: card, form, media, list · `count` · `label` |
-| `ui-code-block` | Bloque de código con botón de copiar (documentación) | `.code`, `language`, `copy-label`, `copied-label` · evento `ui-copy` |
+| `ui-code-block` | Bloque de código con botón de copiar (documentación) | `.code`, `language`, `copy-label`, `copied-label`, `code-label` · evento `ui-copy` |
 
 **Organismos**
 
@@ -448,7 +448,7 @@ const tareas = await api.get('/tareas', { signal });
 ## Tests
 
 ```bash
-npm run test:unit          # 961 tests, sin red
+npm run test:unit          # 1028 tests, sin red
 ```
 
 | Área | Tests |
@@ -456,7 +456,7 @@ npm run test:unit          # 961 tests, sin red
 | Reglas de diseño y accesibilidad (redondeo, tokens, contraste en 8 temas, imports de iconos) | 283 |
 | Átomos | 135 |
 | Organismos | 115 |
-| Moléculas | 81 |
+| Moléculas | 82 |
 | Campos y validación de formularios | 56 |
 | SEO, plugins de build y config de Vercel | 55 |
 | Controladores (arrastre, posiciones de scroll, animación) | 41 |
@@ -465,9 +465,9 @@ npm run test:unit          # 961 tests, sin red
 | Layout | 13 |
 | Setup de tests (el fake de `ElementInternals`) | 4 |
 | Paquete (`exports`, componentes registrados) | 40 |
-| Página del proyecto (`site/`: catálogo, API generada, temas) | 59 |
+| Página del proyecto (`site/`: catálogo en dos idiomas, API generada, temas) | 125 |
 | Skill de agentes (frontmatter, componentes documentados, referencia al día) | 27 |
-| **Total** | **961** |
+| **Total** | **1028** |
 
 Cómo se prueba el código:
 

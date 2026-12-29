@@ -146,4 +146,10 @@ describe('<ui-code-block>', () => {
     expect(el.shadowRoot.querySelector('pre').getAttribute('tabindex')).toBe('0');
     expect(el.shadowRoot.querySelector('pre').getAttribute('aria-label')).toBe('Código js');
   });
+
+  it('accepts a custom accessible name for the code, in another language', async () => {
+    const el = await mount('language="js" code-label="Code"');
+
+    expect(el.shadowRoot.querySelector('pre').getAttribute('aria-label')).toBe('Code js');
+  });
 });

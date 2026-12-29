@@ -1,11 +1,6 @@
-// Catálogo de componentes de la página de documentación.
+// Catálogo de componentes en español.
 // La tabla de atributos se genera en vivo a partir de cada clase (ver api.js); aquí solo va lo que el
 // código no dice: descripción, ejemplo, valores admitidos, slots, eventos y métodos.
-
-export const REPO = 'jesusuzcategui/giselo-package-frontend';
-export const REPO_URL = `https://github.com/${REPO}`;
-export const SITE_URL = 'https://jesusuzcategui.github.io/giselo-package-frontend/';
-export const INSPIRATION_URL = 'https://getuikit.com/';
 
 export const CATALOG = [
   {
@@ -152,7 +147,7 @@ export const CATALOG = [
         tag: 'ui-skeleton-group',
         description: 'Composiciones de skeletons listas para usar, anunciadas una sola vez como carga.',
         code: '<ui-skeleton-group preset="card"></ui-skeleton-group>\n<ui-skeleton-group preset="form" count="4"></ui-skeleton-group>\n<ui-skeleton-group preset="list" count="3"></ui-skeleton-group>',
-        values: { preset: 'card | form | media | list', count: 'número de piezas (1 o más)' },
+        values: { preset: 'card | form | media | list', count: 'número de piezas (1 o más)', label: 'texto que se anuncia como carga' },
         slots: ['(por defecto): piezas propias (sin preset)'],
       },
       {
@@ -162,7 +157,12 @@ export const CATALOG = [
           { language: 'js', code: "import { html } from 'lit';\n\nhtml`<ui-code-block language=\"html\" .code=\${'<ui-button>Guardar</ui-button>'}></ui-code-block>`" },
           { language: 'html', code: '<ui-code-block language="html">&lt;ui-button&gt;Guardar&lt;/ui-button&gt;</ui-code-block>' },
         ],
-        values: { language: 'etiqueta de la cabecera (html, js, bash…)' },
+        values: {
+          language: 'etiqueta de la cabecera (html, js, bash…)',
+          'copy-label': 'texto del botón antes de copiar',
+          'copied-label': 'texto del botón tras copiar',
+          'code-label': 'nombre accesible del bloque de código',
+        },
         events: ['ui-copy: tras copiar, con detail.code'],
         notes: ['El código puede venir por la propiedad code o como texto dentro de la etiqueta (no hay slot: no se pinta dos veces).'],
       },
@@ -254,5 +254,3 @@ export const CATALOG = [
     ],
   },
 ];
-
-export const COMPONENT_COUNT = CATALOG.reduce((total, group) => total + group.components.length, 0);

@@ -366,7 +366,7 @@ Composiciones de skeletons listas para usar, anunciadas una sola vez como carga.
 |---|---|---|---|
 | `preset` | string | `—` | card \| form \| media \| list |
 | `count` | number | `3` | número de piezas (1 o más) |
-| `label` | string | `"Cargando…"` | — |
+| `label` | string | `"Cargando…"` | texto que se anuncia como carga |
 
 **Slots:**
 - (por defecto): piezas propias (sin preset)
@@ -389,8 +389,9 @@ html`<ui-code-block language="html" .code=${'<ui-button>Guardar</ui-button>'}></
 |---|---|---|---|
 | `code` | string | `""` | — |
 | `language` | string | `""` | etiqueta de la cabecera (html, js, bash…) |
-| `copy-label` | string | `"Copiar"` | — |
-| `copied-label` | string | `"Copiado"` | — |
+| `copy-label` | string | `"Copiar"` | texto del botón antes de copiar |
+| `copied-label` | string | `"Copiado"` | texto del botón tras copiar |
+| `code-label` | string | `"Código"` | nombre accesible del bloque de código |
 
 **Eventos:**
 - ui-copy: tras copiar, con detail.code

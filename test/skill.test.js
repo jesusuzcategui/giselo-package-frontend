@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { CATALOG } from '../site/catalog.js';
+import { CATALOG } from '../site/catalog.es.js';
 
 const ROOT = join(import.meta.dirname, '..');
 const SKILL = join(ROOT, '.agents', 'skills', 'giselo-package-frontend');

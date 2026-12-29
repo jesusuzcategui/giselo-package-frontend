@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giselo Package Frontend — Web Components con Lit</title>
+    <meta
+      name="description"
+      content="Sistema de diseño de Web Components hecho con Lit: 24 componentes, 8 temas de color y utilidades. Presentación, catálogo en vivo y documentación."
+    />
+    <meta property="og:title" content="Giselo Package Frontend" />
+    <meta
+      property="og:description"
+      content="Sistema de diseño de Web Components hecho con Lit: 24 componentes, 8 temas de color y utilidades."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://jesusuzcategui.github.io/giselo-package-frontend/es.html" />
+    <link rel="alternate" hreflang="en" href="https://jesusuzcategui.github.io/giselo-package-frontend/" />
+    <link rel="alternate" hreflang="es" href="https://jesusuzcategui.github.io/giselo-package-frontend/es.html" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- Tema guardado (o ?theme=…) antes de pintar, para no ver un parpadeo. Por defecto, latte (claro).
+         Mantener en sintonía con THEMES de src/services/theme.js -->
+    <script>
+      (() => {
+        const themes = ['mocha', 'latte', 'dracula', 'gruvbox', 'everforest', 'nord', 'tokyo-night', 'green-clear'];
+        const fallback = 'latte';
+        let theme = new URLSearchParams(location.search).get('theme');
+        try {
+          theme = themes.includes(theme) ? theme : localStorage.getItem('ui-theme');
+        } catch {}
+        document.documentElement.dataset.theme = themes.includes(theme) ? theme : fallback;
+      })();
+    </script>
+    <link rel="stylesheet" href="./site.css" />
+  </head>
+  <body>
+    <site-app></site-app>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
